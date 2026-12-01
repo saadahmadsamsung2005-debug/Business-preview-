@@ -42,9 +42,9 @@ header{position:absolute;top:0;left:0;right:0;z-index:40}
 .cta{background:#1d3a17;border-radius:32px;color:#eef5e6;padding:56px 6%;display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap}
 .cta h2{color:#fff;font-size:clamp(28px,3.6vw,44px)}
 .cta p{color:#cfe8b8;font-size:17px;margin-top:8px}
-.cta a{color:#b8e986;font-weight:700}
+.cta a:not(.btn){color:#b8e986;font-weight:700}
 footer{background:#14210a;color:#9dbf8a;text-align:center;padding:32px 5%;font-size:14px}
-.rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}.rv.in{opacity:1;transform:none}
+.rv{opacity:1;transform:none}.rv.in{opacity:1;transform:none}
 @media(max-width:820px){.brand{font-size:20px!important;white-space:nowrap}.nav{padding:12px 4%!important}.nav nav a.pill{white-space:nowrap!important;padding:9px 16px!important;font-size:13px}.hero{min-height:640px}.bar{grid-template-columns:1fr 1fr}.stagger,.duo{grid-template-columns:1fr}.svc:nth-child(2),.svc:nth-child(4){transform:none}.nav nav a:not(.pill){display:none}.duo img{height:300px}}
 </style></head><body>
 <header><div class="nav"><a class="brand" href="#">Huntly Dental Centre<small>HUNTLY · WAIKATO</small></a>
@@ -81,7 +81,4 @@ footer{background:#14210a;color:#9dbf8a;text-align:center;padding:32px 5%;font-s
 <a class="btn" href="tel:+6478287472">Call (07) 828 7472</a>
 </div></section>
 <footer>Huntly Dental Centre · 156 Main Street, Huntly · (07) 828 7472 · huntly.dental@gmail.com</footer>
-<script>
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.rv').forEach(el=>io.observe(el));
-</script></body></html>
+</body></html>
