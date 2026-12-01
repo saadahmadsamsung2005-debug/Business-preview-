@@ -6,9 +6,9 @@
 *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;overflow-x:hidden}
 body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#f5f2ea;color:#1c2430;line-height:1.65;overflow-x:hidden}
 h1,h2,h3{font-family:Georgia,'Times New Roman',serif}
-.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}.rv.in{opacity:1;transform:none}
+.rv{opacity:1;transform:none}
 .topbar{background:#12233d;color:#e8c96a;text-align:center;font-size:12px;font-weight:800;letter-spacing:.28em;padding:11px 14px;text-transform:uppercase}
-header{position:sticky;top:0;z-index:40;background:rgba(245,242,234,.94);backdrop-filter:blur(12px);border-bottom:1px solid #ddd2bd}
+header{position:sticky;top:0;z-index:40;background:rgba(245,242,234,.94);backdrop-filter:blur(10px);border-bottom:1px solid #ddd2bd}
 .nav{max-width:1180px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:15px 5%}
 .brand{font:700 24px Georgia,serif;color:#12233d;text-decoration:none;line-height:1.05}.brand small{display:block;font:800 10px system-ui,sans-serif;letter-spacing:.32em;color:#a07d1e}
 .nav nav a:not(.pill){color:#1c2430;text-decoration:none;margin-left:22px;font-size:14px;font-weight:600}
@@ -56,7 +56,7 @@ h2{font-size:clamp(32px,4vw,48px);line-height:1.1;color:#12233d;margin-bottom:14
 .faq summary{font-weight:800;font-size:17px;color:#12233d;cursor:pointer}
 .faq p{margin-top:10px;color:#4d5560;font-size:15px}
 .cta{background:#12233d;color:#f5f2ea;border-radius:28px;padding:54px 6%;text-align:center;margin-top:70px}
-.cta h2{color:#f5f2ea}.cta .big{font:700 28px Georgia,serif;color:#e8c96a;text-decoration:none;display:block;margin:14px 0 22px}
+.cta h2{color:#f5f2ea}.cta .big{font:700 clamp(18px,5vw,28px) Georgia,serif;overflow-wrap:anywhere;color:#e8c96a;text-decoration:none;display:block;margin:14px 0 22px}
 .cta p{color:#cfe0e8;font-size:17px;margin-bottom:8px}
 footer{text-align:center;padding:34px 5% 44px;color:#7a8577;font-size:14px}
 @media(max-width:900px){.duo,.split,.steps{grid-template-columns:1fr}.team{grid-template-columns:1fr 1fr}.heroimg img{height:380px}.nav nav a:not(.pill){display:none}.heroimg .glass{white-space:normal;text-align:center;width:86%}}
@@ -128,7 +128,4 @@ footer{text-align:center;padding:34px 5% 44px;color:#7a8577;font-size:14px}
 <a class="btn gold" href="tel:+6432183189" style="margin-top:20px">Call the practice</a>
 <p style="margin-top:22px;font-size:14px;color:#cfe0e8">Find us on Facebook under Queens Park Medical Centre</p></div></section>
 <footer>Queens Park General Practice · 97 Gala Street, Queens Park, Invercargill 9810 · (03) 218 3189 ext 1 · reception@queensparkmedical.co.nz</footer>
-<script>
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.rv').forEach(el=>io.observe(el));</script>
 </body></html>
