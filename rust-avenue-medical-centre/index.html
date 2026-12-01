@@ -13,7 +13,7 @@ header{position:absolute;top:0;left:0;right:0;z-index:30}
 .nav nav a{color:#fff;text-decoration:none;margin-left:22px;font-size:14px;font-weight:600;text-shadow:0 2px 10px rgba(0,0,0,.55)}
 .nav nav a.pill{background:#e8642a;color:#fff;padding:11px 22px;border-radius:40px;text-shadow:none}
 .hero{position:relative;min-height:700px;display:flex;align-items:flex-end;color:#fff;overflow:hidden}
-.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 18%}
 .hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,48,30,.35),rgba(20,48,30,.2) 45%,rgba(20,48,30,.94))}
 .hero .in{position:relative;z-index:2;max-width:1240px;margin:auto;width:100%;padding:150px 5% 60px}
 .kick{color:#ffb26b;font-weight:800;letter-spacing:.28em;font-size:12px;text-transform:uppercase;text-shadow:0 2px 12px rgba(0,0,0,.5)}
@@ -24,8 +24,8 @@ h1 em{color:#ffb26b;font-style:italic}
 .btn{background:#e8642a;color:#fff;padding:15px 30px;border-radius:40px;font-weight:800;text-decoration:none;display:inline-block;box-shadow:0 12px 26px rgba(0,0,0,.4)}
 .btn.ghost{background:rgba(255,255,255,.14);color:#fff;border:2px solid rgba(255,255,255,.85);backdrop-filter:blur(6px)}
 .marq{background:#14301e;color:#ffb26b;overflow:hidden;padding:15px 0;border-top:3px solid #e8642a;border-bottom:3px solid #e8642a}
-.marq div{white-space:nowrap;font:700 16px Georgia,serif;letter-spacing:.12em;animation:mq 26s linear infinite}
-@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.marq div{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;font:700 16px Georgia,serif;letter-spacing:.12em;padding:0 5%}
+to{transform:translateX(-50%)}}
 section{max-width:1240px;margin:auto;padding:74px 5%}
 .eye{color:#c25a1e;font:italic 19px Georgia,serif}
 h2{font-size:clamp(30px,3.8vw,46px);line-height:1.12;margin:10px 0 12px;color:#14301e}
@@ -63,11 +63,11 @@ h2 em{color:#c25a1e}
 .cta h2{color:#fff;position:relative}.cta h2 em{color:#ffb26b}
 .cta p{color:#e8e2d2;max-width:560px;margin:0 auto 26px;font-size:17px;position:relative}
 .cta .btn{position:relative}
-.cta .mail{font:700 23px Georgia,serif;color:#fff;text-decoration:none;display:block;margin-top:18px;word-break:break-all;position:relative}
+.cta .mail{font:700 23px Georgia,serif;color:#fff;text-decoration:none;display:block;margin-top:18px;overflow-wrap:break-word;position:relative}
 footer{background:#14301e;padding:38px 5%;text-align:center;color:#9db8a4;font-size:14px}
 footer b{color:#fff}
 
-@media(max-width:860px){.pols{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr}.steps,.faqs{grid-template-columns:1fr}.nav nav{display:none}.hero{min-height:620px}}
+@media(max-width:860px){.hero img.bg{object-position:80% 25%}.cta .mail{font-size:15px}.pols{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr}.steps,.faqs{grid-template-columns:1fr}.nav nav{display:none}.hero{min-height:620px}}
 </style></head><body>
 <header><div class="nav"><a class="brand" href="#">Rust Avenue<small>MEDICAL CENTRE · WHANGĀREI</small></a>
 <nav><a href="#care">Services</a><a href="#about">About</a><a href="#visit">Visit</a><a class="pill" href="mailto:admin@rustavemedical.com">Contact us</a></nav></div></header>
@@ -78,7 +78,7 @@ footer b{color:#fff}
 <p class="lead">Rust Avenue Medical Centre is a friendly Whangārei general practice — the first in New Zealand to earn the RNZCGP Cornerstone Equity accreditation. Care for the whole whānau, from tamariki to kaumātua.</p>
 <div class="btns"><a class="btn" href="mailto:admin@rustavemedical.com">Book an appointment</a><a class="btn ghost" href="#care">Our services</a></div>
 </div></div>
-<div class="marq"><div>Family health &nbsp;•&nbsp; Children's health &nbsp;•&nbsp; Long-term conditions &nbsp;•&nbsp; Health checks &nbsp;•&nbsp; Whangārei general practice &nbsp;•&nbsp; Family health &nbsp;•&nbsp; Children's health &nbsp;•&nbsp; Long-term conditions &nbsp;•&nbsp; Health checks &nbsp;•&nbsp; Whangārei general practice &nbsp;•&nbsp;</div></div>
+<div class="marq"><div><span>Family health</span><span>•</span><span>Children's health</span><span>•</span><span>Long-term conditions</span><span>•</span><span>Health checks</span><span>•</span><span>Whangārei general practice</span></div></div>
 <section id="care">
 <div class="eye">What we do</div><h2>Everyday healthcare for <em>your whole whānau</em></h2>
 <p class="sub">From a child's first check-up to care for long-term conditions, our team looks after you and your family — with time to listen and a plan that fits your life.</p>
@@ -113,7 +113,7 @@ footer b{color:#fff}
 <h2>Need to see a doctor? <em>We're here.</em></h2>
 <p>Book an appointment today — phone or email, whichever suits you. Our friendly reception team will look after the rest.</p>
 <a class="btn" href="mailto:admin@rustavemedical.com">Email the practice</a>
-<a class="mail" href="mailto:admin@rustavemedical.com">admin@rustavemedical.com</a>
+<a class="mail" href="mailto:admin@rustavemedical.com">admin@<wbr>rustavemedical.com</a>
 <p style="margin:14px 0 0;font-size:15px">Phone: (09) 438 4161 · 15 Rust Avenue, Whangārei</p>
 </div></section>
 <footer><b>Rust Avenue Medical Centre</b> · 15 Rust Avenue, Whangārei · admin@rustavemedical.com</footer>
