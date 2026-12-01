@@ -6,9 +6,9 @@
 *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;overflow-x:hidden}
 body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#f8f5ec;color:#22301f;line-height:1.65;overflow-x:hidden}
 h1,h2,h3{font-family:Georgia,'Times New Roman',serif}
-.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}.rv.in{opacity:1;transform:none}
+.rv{opacity:1;transform:none}
 .topbar{background:#1d4023;color:#e8c96a;text-align:center;font-size:12px;font-weight:800;letter-spacing:.28em;padding:11px 14px;text-transform:uppercase}
-header{position:sticky;top:0;z-index:40;background:rgba(248,245,236,.94);backdrop-filter:blur(12px);border-bottom:1px solid #e2d9bd}
+header{position:sticky;top:0;z-index:40;background:rgba(248,245,236,.94);backdrop-filter:blur(10px);border-bottom:1px solid #e2d9bd}
 .nav{max-width:1240px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:15px 5%}
 .brand{font:700 23px Georgia,serif;color:#1d4023;text-decoration:none;line-height:1.05}.brand small{display:block;font:800 10px system-ui,sans-serif;letter-spacing:.3em;color:#a07d1e}
 .nav nav a:not(.pill){color:#22301f;text-decoration:none;margin-left:22px;font-size:14px;font-weight:600}
@@ -128,7 +128,4 @@ footer{text-align:center;padding:34px 5% 44px;color:#6b7a63;font-size:14px}
 <p style="font-size:12px;color:#d9e8c8;margin-top:14px">*Thursday: open 8:30am–1pm, late-night clinic 3pm–7:30pm, closed 1pm–3pm.</p>
 </div></section>
 <footer>Tuapeka Community Health · 43 Whitehaven Street, Lawrence, Otago 9532 · (03) 485 9050 · office@tuapekahealth.nz</footer>
-<script>
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.rv').forEach(el=>io.observe(el));</script>
 </body></html>
