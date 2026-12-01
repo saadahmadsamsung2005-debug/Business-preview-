@@ -7,7 +7,7 @@
 body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#f4efe4;color:#26332e;line-height:1.65;overflow-x:hidden}
 h1,h2,h3{font-family:Georgia,'Times New Roman',serif}
 .topbar{background:#0d5c4d;color:#c9e8d8;text-align:center;font-size:12px;font-weight:700;letter-spacing:.26em;padding:10px 14px}
-header{position:sticky;top:0;z-index:40;background:rgba(244,239,228,.95);backdrop-filter:blur(10px);border-bottom:1px solid #e2d9bd}
+header{position:sticky;top:0;z-index:40;background:rgba(244,239,228,.95);border-bottom:1px solid #e2d9bd}
 .nav{max-width:1180px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:15px 5%}
 .brand{font:700 26px Georgia,serif;color:#0d5c4d;text-decoration:none;line-height:1.05}.brand small{display:block;font:700 10px system-ui,sans-serif;letter-spacing:.32em;color:#b08d2e}
 .nav nav a:not(.pill){color:#26332e;text-decoration:none;margin-left:22px;font-size:14px;font-weight:600}
@@ -67,11 +67,11 @@ h2 em{color:#b08d2e}
 .why h3{font-size:20px;color:#0d5c4d;margin-bottom:6px}.why p{font-size:15px;color:#55655d}
 .cta{background:linear-gradient(135deg,#0d5c4d,#b08d2e);border-radius:26px;padding:60px 8%;text-align:center;color:#fff;box-shadow:0 30px 56px rgba(13,92,77,.4)}
 .cta h2{color:#fff}.cta h2 em{color:#f7e9c8}.cta p{font-size:18px;max-width:560px;margin:0 auto 26px;color:#e6f5ec}
-.cta .mail{font:700 23px Georgia,serif;color:#fff;text-decoration:none;display:block;margin-top:20px;word-break:break-all}
+.cta .mail{font:700 23px Georgia,serif;color:#fff;text-decoration:none;display:block;margin-top:20px;overflow-wrap:break-word}
 footer{background:#26332e;padding:42px 5%;text-align:center;color:#9db3a5;font-size:14px}footer b{color:#fff}
-.float{position:fixed;opacity:0;pointer-events:none;transition:opacity .3s;left:18px;bottom:18px;z-index:60;background:#0d5c4d;color:#fff;font-weight:800;padding:13px 22px;border-radius:40px;text-decoration:none;box-shadow:0 12px 28px rgba(0,0,0,.4)}
-@media(max-width:860px){.hero .in,.split,.visit{grid-template-columns:1fr}.svc,.steps,.why{grid-template-columns:1fr}.nav nav{display:none}.float{left:auto;right:18px}}
-.float.show{opacity:1;pointer-events:auto}</style></head><body>
+.float{position:fixed;transition:opacity .3s;left:18px;bottom:18px;z-index:60;background:#0d5c4d;color:#fff;font-weight:800;padding:13px 22px;border-radius:40px;text-decoration:none;box-shadow:0 12px 28px rgba(0,0,0,.4)}
+@media(max-width:860px){.cta .mail{font-size:15px}.hero .in,.split,.visit{grid-template-columns:1fr}.svc,.steps,.why{grid-template-columns:1fr}.nav nav{display:none}.float{left:auto;right:18px}}
+</style></head><body>
 <div class="topbar">MT ROSKILL &middot; AUCKLAND &middot; MULTICULTURAL GENERAL PRACTICE</div>
 <header><div class="nav"><a class="brand" href="#">New Aldawa<small>MEDICAL CENTRE</small></a><nav><a href="#services">Services</a><a href="#about">About</a><a href="#visit">Visit</a><a href="#faq">FAQs</a></nav><a class="pill" href="mailto:aldawareception@gmail.com">Email us</a></div></header>
 <div class="hero"><div class="in"><div>
@@ -129,8 +129,7 @@ footer{background:#26332e;padding:42px 5%;text-align:center;color:#9db3a5;font-s
 <div><h3>Six languages, one team</h3><p>Arabic, Chinese, English, Farsi, Hindi and Telugu — care in the language that feels like home.</p></div>
 <div><h3>More than a GP visit</h3><p>Physio and acupuncture under the same roof — joined-up care for your whole body.</p></div>
 </div></section>
-<section><div class="cta"><p class="eye" style="color:#f7e9c8">New Aldawa Medical Centre</p><h2>Quality healthcare, <em>for everyone.</em></h2><p>Enrolled or casual, new migrant or lifelong Aucklander — you&rsquo;re welcome at 1230 Dominion Road.</p><a class="btn" style="background:#fff;color:#0d5c4d" href="mailto:aldawareception@gmail.com">Email the clinic</a><a class="mail" href="mailto:aldawareception@gmail.com">aldawareception@gmail.com</a><p style="margin-top:14px;font-size:15px">1230 Dominion Road, Mt Roskill, Auckland 1041 &middot; (09) 620 4027</p></div></section>
+<section><div class="cta"><p class="eye" style="color:#f7e9c8">New Aldawa Medical Centre</p><h2>Quality healthcare, <em>for everyone.</em></h2><p>Enrolled or casual, new migrant or lifelong Aucklander — you&rsquo;re welcome at 1230 Dominion Road.</p><a class="btn" style="background:#fff;color:#0d5c4d" href="mailto:aldawareception@gmail.com">Email the clinic</a><a class="mail" href="mailto:aldawareception@gmail.com">aldawareception@<wbr>gmail.com</a><p style="margin-top:14px;font-size:15px">1230 Dominion Road, Mt Roskill, Auckland 1041 &middot; (09) 620 4027</p></div></section>
 <footer><b>New Aldawa Medical Centre</b> &middot; 1230 Dominion Road, Mt Roskill, Auckland 1041 &middot; (09) 620 4027 &middot; aldawareception@gmail.com<br>In an emergency call 111 &middot; Healthline 0800 611 116</footer>
 <a class="float" href="mailto:aldawareception@gmail.com">Email us &#8599;</a>
-<script>addEventListener('scroll',function(){var f=document.querySelector('.float');if(f)f.classList.toggle('show',scrollY>650)},{passive:true})</script>
 </body></html>
