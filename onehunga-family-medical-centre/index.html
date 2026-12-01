@@ -7,7 +7,7 @@
 body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#fdf8ef;color:#26303e;line-height:1.65;overflow-x:hidden}
 h1,h2,h3{font-family:Georgia,'Times New Roman',serif}
 .topbar{background:#1d2f4a;color:#f6d9a0;text-align:center;font-size:12px;font-weight:700;letter-spacing:.26em;padding:10px 14px}
-header{position:sticky;top:0;z-index:40;background:rgba(253,248,239,.96);backdrop-filter:blur(10px);border-bottom:1px solid #ecdcc0}
+header{position:sticky;top:0;z-index:40;background:rgba(253,248,239,.96);border-bottom:1px solid #ecdcc0}
 .nav{max-width:1200px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:16px 5%}
 .brand{font:700 25px Georgia,serif;color:#1d2f4a;text-decoration:none;line-height:1.05}.brand small{display:block;font:700 10px system-ui,sans-serif;letter-spacing:.3em;color:#c07a1e}
 .nav nav a:not(.pill){color:#26303e;text-decoration:none;margin-left:24px;font-size:14px;font-weight:600}
@@ -75,11 +75,11 @@ h2 em{color:#c07a1e}
 .cta h2{color:#fdf8ef}.cta h2 em{color:#f6d9a0}
 .cta p{font-size:18px;max-width:580px;margin:0 auto 26px;color:#e8dcc8}
 .cta .btn{background:#f6d9a0;color:#1d2f4a}
-.cta .mail{font:700 23px Georgia,serif;color:#fff;text-decoration:none;display:block;margin-top:20px;word-break:break-all}
+.cta .mail{font:700 23px Georgia,serif;color:#fff;text-decoration:none;display:block;margin-top:20px;overflow-wrap:break-word}
 footer{background:#14202f;padding:42px 5%;text-align:center;color:#8fa2b8;font-size:14px}
 footer b{color:#fff}
 .float{position:fixed;left:18px;bottom:18px;z-index:60;background:#c07a1e;color:#fdf8ef;font-weight:800;padding:13px 22px;border-radius:40px;text-decoration:none;box-shadow:0 12px 28px rgba(0,0,0,.4)}
-@media(max-width:860px){.hero{grid-template-columns:1fr;padding-bottom:120px}.hero .txt{order:1}.hero .pic{order:2}.float{left:auto;right:14px;bottom:14px;padding:11px 18px;font-size:14px}.cards{grid-template-columns:1fr}.split,.visit{grid-template-columns:1fr}.langs .row{grid-template-columns:repeat(2,1fr);gap:14px}.nav nav a:not(.pill){display:none}.card:nth-child(2){transform:none}.hero .pic img{height:380px}}
+@media(max-width:860px){.cta .mail{font-size:15px}.hero{grid-template-columns:1fr;padding-bottom:120px}.hero .txt{order:1}.hero .pic{order:2}.float{left:auto;right:14px;bottom:14px;padding:11px 18px;font-size:14px}.cards{grid-template-columns:1fr}.split,.visit{grid-template-columns:1fr}.langs .row{grid-template-columns:repeat(2,1fr);gap:14px}.nav nav a:not(.pill){display:none}.card:nth-child(2){transform:none}.hero .pic img{height:380px}}
 </style></head><body>
 <div class="topbar">FAMILY GP &nbsp;·&nbsp; 161 ONEHUNGA MALL, AUCKLAND</div>
 <header><div class="nav"><a class="brand" href="#">Onehunga<small>FAMILY MEDICAL CENTRE</small></a>
@@ -168,7 +168,7 @@ footer b{color:#fff}
 <h2>Need a doctor in Onehunga? <em>We&rsquo;re here.</em></h2>
 <p>Email or call to book an appointment, request a prescription, or ask about enrolling your family.</p>
 <a class="btn" href="mailto:reception.ofmc@gmail.com">Email the practice →</a>
-<a class="mail" href="mailto:reception.ofmc@gmail.com">reception.ofmc@gmail.com</a>
+<a class="mail" href="mailto:reception.ofmc@gmail.com">reception.ofmc@<wbr>gmail.com</a>
 </div></section>
 <footer><b>Onehunga Family Medical Centre</b><br>161 Onehunga Mall, Onehunga, Auckland · Phone (09) 636 6267 · <a href="mailto:reception.ofmc@gmail.com" style="color:#fff">reception.ofmc@gmail.com</a><br>A family GP practice for Onehunga</footer>
 <a class="float" href="mailto:reception.ofmc@gmail.com">✉ Book an appointment</a>

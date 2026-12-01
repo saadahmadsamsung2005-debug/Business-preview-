@@ -7,7 +7,7 @@
 body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#f8f5ee;color:#2b332a;line-height:1.65;overflow-x:hidden}
 h1,h2,h3{font-family:Georgia,'Times New Roman',serif}
 .topbar{background:#1f3d2b;color:#d9c08a;text-align:center;font-size:12px;font-weight:700;letter-spacing:.26em;padding:10px 14px}
-header{position:sticky;top:0;z-index:40;background:rgba(248,245,238,.96);backdrop-filter:blur(10px);border-bottom:1px solid #e2dcc8}
+header{position:sticky;top:0;z-index:40;background:rgba(248,245,238,.96);border-bottom:1px solid #e2dcc8}
 .nav{max-width:1200px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:16px 5%}
 .brand{font:700 26px Georgia,serif;color:#1f3d2b;text-decoration:none;line-height:1.05}.brand small{display:block;font:700 10px system-ui,sans-serif;letter-spacing:.32em;color:#a8894a}
 .nav nav a:not(.pill){color:#2b332a;text-decoration:none;margin-left:24px;font-size:14px;font-weight:600}
@@ -80,11 +80,11 @@ h2 em{color:#a8894a}
 .cta h2{color:#f8f5ee}.cta h2 em{color:#d9c08a}
 .cta p{font-size:18px;max-width:580px;margin:0 auto 26px;color:#c4d6bd}
 .cta .btn{background:#d9c08a;color:#1f2b1a}
-.cta .mail{font:700 23px Georgia,serif;color:#fff;text-decoration:none;display:block;margin-top:20px;word-break:break-all}
+.cta .mail{font:700 23px Georgia,serif;color:#fff;text-decoration:none;display:block;margin-top:20px;overflow-wrap:break-word}
 footer{background:#16241a;padding:42px 5%;text-align:center;color:#8fb08f;font-size:14px}
 footer b{color:#fff}
 .float{position:fixed;left:18px;bottom:18px;z-index:60;background:#1f3d2b;color:#f8f5ee;font-weight:800;padding:13px 22px;border-radius:40px;text-decoration:none;box-shadow:0 12px 28px rgba(0,0,0,.4)}
-@media(max-width:860px){.hero{padding-bottom:120px}.float{left:auto;right:14px;bottom:14px;padding:11px 18px;font-size:14px}.cards,.access{grid-template-columns:1fr}.split,.visit{grid-template-columns:1fr}.heroimg img{height:340px}.heroimg .glass{position:static;transform:none;margin-top:16px;max-width:none}.card:nth-child(2){transform:none}.nav nav a:not(.pill){display:none}}
+@media(max-width:860px){.cta .mail{font-size:15px}.hero{padding-bottom:120px}.float{left:auto;right:14px;bottom:14px;padding:11px 18px;font-size:14px}.cards,.access{grid-template-columns:1fr}.split,.visit{grid-template-columns:1fr}.heroimg img{height:340px}.heroimg .glass{position:static;transform:none;margin-top:16px;max-width:none}.card:nth-child(2){transform:none}.nav nav a:not(.pill){display:none}}
 </style></head><body>
 <div class="topbar">FAMILY GP &nbsp;·&nbsp; 82B GLADSTONE ROAD, PARNELL</div>
 <header><div class="nav"><a class="brand" href="#">Parnell<small>MEDICAL CENTRE · AUCKLAND</small></a>
@@ -176,7 +176,7 @@ footer b{color:#fff}
 <h2>Need a doctor in Parnell? <em>We&rsquo;re here.</em></h2>
 <p>Email or call to book an appointment, request a prescription, or ask about enrolling your family.</p>
 <a class="btn" href="mailto:parnellmed@gmail.com">Email the practice →</a>
-<a class="mail" href="mailto:parnellmed@gmail.com">parnellmed@gmail.com</a>
+<a class="mail" href="mailto:parnellmed@gmail.com">parnellmed@<wbr>gmail.com</a>
 </div></section>
 <footer><b>Parnell Medical Centre</b><br>82B Gladstone Road, Parnell, Auckland · Phone (09) 377 4427 · <a href="mailto:parnellmed@gmail.com" style="color:#fff">parnellmed@gmail.com</a><br>A family GP practice for Parnell</footer>
 <a class="float" href="mailto:parnellmed@gmail.com">✉ Book an appointment</a>
