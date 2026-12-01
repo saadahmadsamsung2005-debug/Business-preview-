@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ember &amp; Oak — Wood-Fired Kitchen | SAMPLE PREVIEW</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,600;9..144,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{--ink:#14100c;--cream:#f7f1e6;--gold:#e8a94c;--ember:#c2410c;--wine:#5c1a1a}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:#14100c;color:#f7f1e6;overflow-x:hidden}
+  .sample-bar{position:fixed;top:0;left:0;right:0;z-index:60;background:#e8a94c;color:#14100c;text-align:center;font-size:11px;letter-spacing:.18em;font-weight:700;padding:7px 10px;text-transform:uppercase}
+  /* ---------- HERO : full-screen video ---------- */
+  .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:#1a120a}
+  .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+  .hero .scrim{position:absolute;inset:0;z-index:1;background:linear-gradient(78deg,rgba(10,6,3,.92) 0%,rgba(10,6,3,.62) 42%,rgba(10,6,3,.08) 75%),linear-gradient(0deg,rgba(10,6,3,.9) 0%,rgba(10,6,3,0) 45%)}
+  .hero-inner{position:relative;z-index:2;width:100%;max-width:1200px;margin:0 auto;padding:110px 24px 64px}
+  .eyebrow{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:#e8a94c;font-weight:700}
+  .hero h1{font-family:'Fraunces',Georgia,serif;font-weight:900;font-size:clamp(56px,11vw,138px);line-height:.92;letter-spacing:-.01em;margin:18px 0 8px;text-shadow:0 4px 40px rgba(0,0,0,.55)}
+  .hero h1 em{font-style:italic;font-weight:300;color:#e8a94c}
+  .hero p.lede{font-size:clamp(16px,2.2vw,21px);line-height:1.55;max-width:560px;color:#f3e9d7}
+  .cta-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+  .btn{display:inline-block;padding:16px 30px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;transition:transform .25s ease,box-shadow .25s ease}
+  .btn-gold{background:#e8a94c;color:#14100c;box-shadow:0 10px 30px rgba(232,169,76,.35)}
+  .btn-gold:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(232,169,76,.45)}
+  .btn-ghost{border:1.5px solid rgba(247,241,230,.75);color:#f7f1e6}
+  .btn-ghost:hover{transform:translateY(-3px);background:rgba(247,241,230,.12)}
+  .hero-meta{display:flex;gap:26px;flex-wrap:wrap;margin-top:34px;font-size:13px;letter-spacing:.06em;color:#e8dcc4}
+  .hero-meta b{color:#fff}
+  .watermark{position:absolute;right:-30px;bottom:8px;z-index:1;font-family:'Fraunces',serif;font-weight:900;font-size:clamp(120px,22vw,300px);line-height:1;color:transparent;-webkit-text-stroke:1px rgba(247,241,230,.16);pointer-events:none;letter-spacing:-.02em}
+  .side-label{position:absolute;left:18px;top:50%;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;z-index:2;font-size:11px;letter-spacing:.4em;text-transform:uppercase;color:rgba(247,241,230,.65)}
+  .scroll-hint{position:absolute;right:26px;bottom:26px;z-index:2;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:rgba(247,241,230,.8)}
+  /* ---------- marquee ---------- */
+  .marquee{background:#e8a94c;color:#14100c;overflow:hidden;white-space:nowrap;padding:13px 0;font-weight:700;letter-spacing:.14em;font-size:14px;text-transform:uppercase}
+  .marquee span{display:inline-block;padding-left:100%;animation:mq 22s linear infinite}
+  @keyframes mq{to{transform:translateX(-100%)}}
+  /* ---------- sections ---------- */
+  section{padding:84px 24px}
+  .wrap{max-width:1200px;margin:0 auto}
+  .sec-label{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:#e8a94c;font-weight:700}
+  .sec-title{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(34px,5.4vw,58px);line-height:1.05;margin:14px 0 10px}
+  .sec-sub{color:#cfc3ab;line-height:1.65;max-width:620px;font-size:16px}
+  /* kitchen : second video in a tilted 3D frame */
+  .kitchen{background:#1d150e}
+  .kitchen-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+  .video-frame{position:relative;transform:perspective(1100px) rotateY(-7deg) rotateX(2deg);border-radius:22px;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.6),0 0 0 1px rgba(232,169,76,.35);transition:transform .5s ease}
+  .video-frame:hover{transform:perspective(1100px) rotateY(0deg) rotateX(0deg)}
+  .video-frame video{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+  .video-frame .live{position:absolute;top:14px;left:14px;background:rgba(10,6,3,.72);backdrop-filter:blur(6px);padding:8px 14px;border-radius:999px;font-size:11px;letter-spacing:.22em;font-weight:700;text-transform:uppercase}
+  .video-frame .live i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff5a3c;margin-right:7px;animation:pulse 1.4s infinite}
+  @keyframes pulse{50%{opacity:.35}}
+  .glass-card{position:absolute;right:-14px;bottom:-18px;background:rgba(247,241,230,.94);color:#14100c;border-radius:16px;padding:16px 20px;box-shadow:0 20px 50px rgba(0,0,0,.45);max-width:250px;backdrop-filter:blur(8px)}
+  .glass-card b{font-family:'Fraunces',serif;font-size:22px;display:block}
+  .glass-card span{font-size:13px;color:#5b4c38;line-height:1.5}
+  .ticks{margin-top:26px;display:grid;gap:12px}
+  .ticks div{font-size:15px;color:#e9dcc2}
+  .ticks b{color:#e8a94c;margin-right:9px}
+  /* menu : tilted 3D cards */
+  .menu{background:#f7f1e6;color:#14100c}
+  .menu .sec-label{color:#b4550f}
+  .menu .sec-sub{color:#5b4c38}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px;perspective:1200px}
+  .card{background:#fff;border-radius:20px;padding:28px 26px;box-shadow:0 18px 44px rgba(20,16,12,.12);transform:rotateY(-4deg) rotateX(2deg);transition:transform .4s ease,box-shadow .4s ease;border-top:5px solid #e8a94c}
+  .card:nth-child(2){transform:rotateY(0deg) translateY(-12px);border-top-color:#c2410c}
+  .card:nth-child(3){transform:rotateY(4deg) rotateX(2deg);border-top-color:#5c1a1a}
+  .card:hover{transform:rotateY(0deg) translateY(-6px);box-shadow:0 28px 60px rgba(20,16,12,.2)}
+  .card .tag{font-size:11px;letter-spacing:.26em;text-transform:uppercase;font-weight:700;color:#b4550f}
+  .card h3{font-family:'Fraunces',serif;font-size:26px;margin:10px 0 6px}
+  .card p{font-size:14.5px;line-height:1.6;color:#5b4c38}
+  .card .price{font-family:'Fraunces',serif;font-size:24px;font-weight:600;margin-top:16px}
+  .card .price small{font-size:13px;font-family:'Inter',sans-serif;color:#8a7a5f}
+  /* reviews */
+  .reviews{background:#14100c}
+  .quote-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px}
+  .quote{border:1px solid rgba(232,169,76,.3);border-radius:18px;padding:26px;background:rgba(232,169,76,.05)}
+  .stars{color:#e8a94c;letter-spacing:.2em;font-size:15px}
+  .quote p{font-family:'Fraunces',serif;font-size:19px;line-height:1.45;margin:12px 0 14px;font-style:italic}
+  .quote span{font-size:13px;color:#cfc3ab}
+  /* visit */
+  .visit{background:#1d150e}
+  .visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+  .visit h3{font-family:'Fraunces',serif;font-size:30px;margin-bottom:12px}
+  .visit p{color:#cfc3ab;line-height:1.7;font-size:15.5px}
+  .visit table{width:100%;border-collapse:collapse;margin-top:8px}
+  .visit td{padding:11px 0;border-bottom:1px solid rgba(247,241,230,.14);font-size:15px}
+  .visit td:last-child{text-align:right;color:#e8a94c;font-weight:600}
+  .big-cta{display:block;text-align:center;margin-top:34px;background:#e8a94c;color:#14100c;padding:20px;border-radius:16px;font-weight:800;font-size:17px;text-decoration:none}
+  footer{padding:30px 24px;text-align:center;font-size:12.5px;color:#8a7a5f;background:#100b07;line-height:1.7}
+  .fab{position:fixed;left:18px;bottom:18px;z-index:55;background:#e8a94c;color:#14100c;font-weight:800;font-size:14px;padding:14px 20px;border-radius:999px;text-decoration:none;box-shadow:0 12px 30px rgba(0,0,0,.5)}
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media(max-width:820px){
+    .kitchen-grid,.visit-grid{grid-template-columns:1fr;gap:36px}
+    .cards,.quote-grid{grid-template-columns:1fr}
+    .card:nth-child(2){transform:none}
+    .side-label,.scroll-hint{display:none}
+    .glass-card{right:10px;bottom:-14px}
+    section{padding:60px 20px}
+  }
+</style>
+</head>
+<body>
+<div class="sample-bar">Sample preview — video-hero demo &nbsp;•&nbsp; not a real business</div>
+
+<!-- HERO : the video IS the website -->
+<header class="hero">
+  <video autoplay muted loop playsinline preload="auto" src="https://assets.mixkit.co/videos/42478/42478-720.mp4"></video>
+  <div class="scrim"></div>
+  <div class="watermark">EMBER</div>
+  <div class="side-label">Wood-fired kitchen — Est. 2019</div>
+  <div class="hero-inner">
+    <div class="eyebrow">01 — Wood-fired kitchen</div>
+    <h1>Fire first.<br><em>Flavour</em> follows.</h1>
+    <p class="lede">Hand-stretched dough, oak-fire ovens and a menu that changes with the season. This is not a photo of our kitchen — it is our kitchen, playing right here on the page.</p>
+    <div class="cta-row">
+      <a class="btn btn-gold" href="#visit">Book a table →</a>
+      <a class="btn btn-ghost" href="#menu">See the menu</a>
+    </div>
+    <div class="hero-meta"><span><b>4.9 ★</b> · 1,240 reviews</span><span><b>Tue–Sun</b> · 12–11pm</span><span><b>12 Oak Lane</b> · Old Town</span></div>
+  </div>
+  <div class="scroll-hint">Scroll ↓</div>
+</header>
+
+<div class="marquee"><span>Wood-fired &nbsp;•&nbsp; Seasonal menu &nbsp;•&nbsp; Natural wine &nbsp;•&nbsp; Baked at 450°C &nbsp;•&nbsp; Book direct &nbsp;•&nbsp; Wood-fired &nbsp;•&nbsp; Seasonal menu &nbsp;•&nbsp; Natural wine &nbsp;•&nbsp; Baked at 450°C &nbsp;•&nbsp; Book direct &nbsp;•&nbsp;</span></div>
+
+<!-- KITCHEN : second video, tilted 3D frame -->
+<section class="kitchen">
+  <div class="wrap kitchen-grid">
+    <div class="reveal">
+      <div class="sec-label">02 — From our kitchen</div>
+      <h2 class="sec-title">Watch the fire<br>do the talking.</h2>
+      <p class="sec-sub">No stock photo, no still image. The video beside this text is our chef at the pass — flames, dough, dinner service. When a customer opens this website, they feel the heat before they read a word.</p>
+      <div class="ticks">
+        <div><b>✓</b> Video plays on its own — no click needed, no sound until you tap</div>
+        <div><b>✓</b> Works on phone and desktop, loads fast on mobile data</div>
+        <div><b>✓</b> Your own video can replace this one — filmed in your kitchen</div>
+      </div>
+    </div>
+    <div class="reveal" style="position:relative">
+      <div class="video-frame">
+        <video autoplay muted loop playsinline preload="metadata" src="https://assets.mixkit.co/videos/4118/4118-720.mp4#t=2,14"></video>
+        <div class="live"><i></i>Live from the pass</div>
+      </div>
+      <div class="glass-card"><b>450°C oak fire</b><span>Every pizza, every night — baked to order in 90 seconds.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu" id="menu">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="sec-label">03 — The menu</div>
+      <h2 class="sec-title">Three plates worth<br>crossing town for.</h2>
+      <p class="sec-sub">A short menu, done properly. Everything below is cooked over oak fire, every single night.</p>
+    </div>
+    <div class="cards">
+      <div class="card reveal"><div class="tag">Signature</div><h3>Ember Margherita</h3><p>San Marzano tomato, fior di latte, basil from the rooftop beds, cold-pressed olive oil.</p><div class="price">$18 <small>/ wood-fired</small></div></div>
+      <div class="card reveal"><div class="tag">Most ordered</div><h3>Smoked Brisket Pizza</h3><p>12-hour smoked brisket, pickled onion, smoked cheddar, house BBQ drizzle.</p><div class="price">$24 <small>/ wood-fired</small></div></div>
+      <div class="card reveal"><div class="tag">To finish</div><h3>Burnt Basque Cheesecake</h3><p>Caramelised top, molten middle, served warm with smoked honey.</p><div class="price">$12 <small>/ dessert</small></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="sec-label">04 — What guests say</div>
+      <h2 class="sec-title">The video sells it.<br>The food closes it.</h2>
+    </div>
+    <div class="quote-grid">
+      <div class="quote reveal"><div class="stars">★★★★★</div><p>“I booked the table from the website itself — the video made me hungry before I even read the menu.”</p><span>— Guest review, sample text</span></div>
+      <div class="quote reveal"><div class="stars">★★★★★</div><p>“Best pizza in the old town. The fire oven is the real deal, you can taste the smoke.”</p><span>— Guest review, sample text</span></div>
+      <div class="quote reveal"><div class="stars">★★★★★</div><p>“A website that feels like walking into the restaurant. Booked again for Friday.”</p><span>— Guest review, sample text</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section class="visit" id="visit">
+  <div class="wrap visit-grid">
+    <div class="reveal">
+      <div class="sec-label">05 — Visit us</div>
+      <h3>Come hungry.</h3>
+      <p>12 Oak Lane, Old Town<br>Walk-ins welcome — or book ahead and skip the queue.<br><br>Call: (555) 013-4470<br>Email: hello@emberandoak.demo</p>
+      <a class="big-cta" href="#">Book a table — it takes 30 seconds →</a>
+    </div>
+    <div class="reveal">
+      <h3>Opening hours</h3>
+      <table>
+        <tr><td>Tuesday – Thursday</td><td>12:00 – 10:00pm</td></tr>
+        <tr><td>Friday – Saturday</td><td>12:00 – 11:00pm</td></tr>
+        <tr><td>Sunday</td><td>12:00 – 9:00pm</td></tr>
+        <tr><td>Monday</td><td>Closed — fire rests</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<footer>
+  EMBER &amp; OAK — Wood-Fired Kitchen · Sample preview made by WebCraft Studio<br>
+  Videos: Mixkit free stock footage (free commercial licence) · This page is a demonstration of the video-hero website style.
+</footer>
+
+<a class="fab" href="#visit">Book a table →</a>
+
+<script>
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  document.querySelectorAll('video').forEach(v=>{v.muted=true;const p=v.play();if(p)p.catch(()=>{});});
+</script>
+</body>
+</html>
