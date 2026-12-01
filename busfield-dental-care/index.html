@@ -46,7 +46,7 @@ header{position:sticky;top:0;z-index:40;background:rgba(251,246,239,.94);backdro
 .visit .box{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:26px;text-align:center}
 .visit .box b{font-size:22px;display:block;margin-bottom:4px}
 footer{background:#3a2413;color:#cbb39a;text-align:center;padding:32px 5%;font-size:14px}
-.rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}.rv.in{opacity:1;transform:none}
+.rv{opacity:1;transform:none}.rv.in{opacity:1;transform:none}
 @media(max-width:820px){.cols,.duo,.visit{grid-template-columns:1fr}.framed img{height:340px}.duo img{height:300px}.nav nav a:not(.pill){display:none}}
 </style></head><body>
 <header><div class="nav"><a class="brand" href="#">Busfield Dental Care<small>TOKOROA · SOUTH WAIKATO</small></a>
@@ -87,7 +87,4 @@ footer{background:#3a2413;color:#cbb39a;text-align:center;padding:32px 5%;font-s
 <div class="box"><b>Book an appointment</b>Call (07) 886 6767<br><br><a class="btn" href="tel:+6478866767" style="background:#fff;color:#9c4a1f">Call now</a></div>
 </div></section>
 <footer>Busfield Dental Care · 59 Swanston Street, Tokoroa · (07) 886 6767 · dental_care@xtra.co.nz</footer>
-<script>
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.rv').forEach(el=>io.observe(el));
-</script></body></html>
+</body></html>
