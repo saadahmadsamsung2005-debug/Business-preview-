@@ -50,20 +50,41 @@ h1 em{font-style:italic;color:#f2c98a}
 .hstat strong{display:block;font-family:'Fraunces',serif;font-weight:900;font-size:24px;line-height:1;color:#fff}
 .hstat strong em{font-style:normal;color:#f2c98a}
 .hstat span{display:block;margin-top:6px;font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#b9cbb8;line-height:1.5}
-.hero-visual{position:relative;z-index:2;min-height:560px;perspective:1400px}
+.hero-visual{position:relative;z-index:2;min-height:900px;perspective:1400px}
 .halo{position:absolute;inset:6% -6% 0 4%;background:radial-gradient(closest-side,rgba(217,108,63,.4),rgba(217,108,63,.08) 55%,transparent 75%);filter:blur(10px);z-index:0}
-.hero-photo{position:absolute;top:0;right:4%;width:min(430px,78%);height:600px;object-fit:cover;z-index:1;border-radius:200px 200px 24px 24px;border:4px solid #fff;outline:1px solid rgba(29,74,56,.25);box-shadow:0 50px 90px rgba(34,48,31,.35),0 0 90px rgba(217,108,63,.2);transform:perspective(1400px) rotateY(-14deg) rotate(4deg);transform-origin:center}
-.hero-photo-cap{position:absolute;right:4%;top:600px;z-index:1;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);transform:perspective(1400px) rotateY(-14deg) rotate(4deg)}
+.hero-photo{position:absolute;top:0;right:4%;width:min(430px,78%);height:360px;object-fit:cover;z-index:1;border-radius:200px 200px 24px 24px;border:4px solid #fff;outline:1px solid rgba(29,74,56,.25);box-shadow:0 50px 90px rgba(34,48,31,.35),0 0 90px rgba(217,108,63,.2);transform:perspective(1400px) rotateY(-14deg) rotate(4deg);transform-origin:center}
+.hero-photo-cap{position:absolute;right:4%;top:352px;z-index:1;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);transform:perspective(1400px) rotateY(-14deg) rotate(4deg)}
 .glass{position:absolute;z-index:3;background:rgba(255,255,255,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(29,74,56,.18);box-shadow:0 24px 50px rgba(34,48,31,.25);padding:18px 20px;max-width:250px;border-radius:18px}
 .glass .g-tag{font-size:10px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--terra)}
 .glass h3{font-family:'Fraunces',serif;font-weight:900;font-size:20px;margin:7px 0 6px;line-height:1.1;color:var(--green)}
 .glass p{font-size:12.5px;line-height:1.55;color:#4c5a48}
 .glass.g1{top:52px;left:-4%;transform:rotate(-6deg)}
-.glass.g2{bottom:26px;right:-2%;transform:rotate(5deg)}
+.glass.g2{top:170px;bottom:auto;right:-2%;transform:rotate(5deg)}
 .glass.g2 .g-tag{color:var(--green)}
-.side-label{position:absolute;right:6px;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;font-size:10px;font-weight:700;letter-spacing:.4em;text-transform:uppercase;color:var(--mut);z-index:4}
+.side-label{position:absolute;right:6px;top:170px;transform:none;writing-mode:vertical-rl;font-size:10px;font-weight:700;letter-spacing:.4em;text-transform:uppercase;color:var(--mut);z-index:4}
 .side-label b{color:var(--terra)}
-.marquee{background:var(--terra);overflow:hidden;padding:13px 0;white-space:nowrap}
+
+/* ---------- hero form (Deneholme model: working-looking form in the hero) ---------- */
+.hero-form{position:absolute;top:380px;left:0;right:0;z-index:2;background:#fff;color:#14201f;border-radius:18px;box-shadow:0 34px 70px rgba(0,0,0,.4);padding:22px 22px 20px;text-align:left}
+.hf-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.hf-head h3{font-family:'Fraunces',Georgia,serif;font-weight:800;font-size:19px;line-height:1.1;color:#14201f}
+.hf-pill{flex:none;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#2c6b4f;background:#2c6b4f1f;border-radius:999px;padding:6px 10px;white-space:nowrap}
+.hf-sub{font-size:13px;line-height:1.5;color:#5a6656;margin:8px 0 14px}
+.hf-toggle{display:flex;gap:8px;margin-bottom:4px}
+.hf-tog{flex:1;padding:11px 8px;border:1px solid #d8d3c9;border-radius:10px;background:#f7f5f0;font-family:inherit;font-size:13.5px;font-weight:700;color:#55555c;cursor:pointer;transition:.2s}
+.hf-tog.sel{background:#1d4a38;color:#fff;border-color:#1d4a38}
+.hero-form label{display:block;font-size:10px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:#8a867e;margin:13px 0 7px}
+.hero-form select,.hero-form input{width:100%;font-family:inherit;font-size:14.5px;padding:12px 13px;border:1px solid #d8d3c9;border-radius:10px;background:#fff;color:#14201f;outline:none}
+.hero-form select:focus,.hero-form input:focus{border-color:#2c6b4f}
+.hf-pills{display:flex;flex-wrap:wrap;gap:7px}
+.hf-pill-btn{padding:9px 13px;border:1px solid #d8d3c9;border-radius:999px;background:#fff;font-family:inherit;font-size:12.5px;font-weight:600;color:#444;cursor:pointer;transition:.2s}
+.hf-pill-btn.sel{background:#1d4a38;color:#fff;border-color:#1d4a38}
+.hf-confirm{width:100%;margin-top:17px;padding:15px;border:none;border-radius:10px;background:#d96c3f;color:#fff;font-family:inherit;font-size:14px;font-weight:700;letter-spacing:.03em;cursor:pointer;transition:.25s}
+.hf-confirm:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,0,0,.25)}
+.lede s{opacity:.62;text-decoration-thickness:2px}
+.side-label{display:none}
+.hero-photo-cap{display:none}
+.hero-panel{align-self:start}.marquee{background:var(--terra);overflow:hidden;padding:13px 0;white-space:nowrap}
 .marquee-track{display:inline-block;animation:mq 26s linear infinite;font-family:'Fraunces',serif;font-weight:900;font-size:clamp(16px,2vw,23px);letter-spacing:.04em;color:#fff}
 .marquee-track span{padding:0 18px}
 @keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
@@ -139,10 +160,12 @@ footer b{color:var(--ink);letter-spacing:.06em}
   .hero-panel{border-radius:22px 22px 22px 4px}
   h1{font-size:clamp(42px,12vw,64px)}
   .hero-visual{min-height:0;margin-top:8px}
+  .hero-form{position:relative;top:auto;margin-top:26px}
+  .hf-head{flex-direction:column;align-items:flex-start;gap:8px}
   .hero-photo{position:relative;right:auto;top:auto;width:88%;height:430px;margin-left:6%}
   .hero-photo-cap{position:relative;top:auto;right:auto;text-align:right;margin:10px 4% 0 0}
   .glass.g1{top:8px;left:0}
-  .glass.g2{bottom:-14px;right:0}
+  .glass.g2{top:280px;bottom:auto;right:0}
   .side-label{display:none}
   .watermark{font-size:110px;bottom:auto;top:38%}
   .herostats{flex-wrap:wrap}
@@ -170,7 +193,7 @@ footer b{color:var(--ink);letter-spacing:.06em}
   <div class="hero-panel">
     <div class="eyebrow">Independent Vets · Ruskington, Sleaford · Since 2007</div>
     <h1>Your pet, <em>known</em> by name.</h1>
-    <p class="lede">Foxhall is an <b>independently owned, RCVS-accredited</b> veterinary practice. No corporate call centre, no revolving door — <b>the same team, who know you and your pet</b>.</p>
+    <p class="lede">Foxhall is an <b>independently owned, RCVS-accredited</b> veterinary practice. No corporate call centre, no revolving door — <b>the same team, who know you and your pet</b>. <s>Phone and queue</s> — book online in minutes; we confirm the same working day.</p>
     <div class="ctas">
       <a class="btn" href="#book">Book an Appointment Online →</a>
       <a class="btn ghost" href="mailto:info@foxhallvets.com">info@foxhallvets.com</a>
@@ -195,6 +218,21 @@ footer b{color:var(--ink);letter-spacing:.06em}
       <h3>Clear prices, upfront.</h3>
       <p>Every treatment explained — and priced — before we begin. No surprises, ever.</p>
     </div>
+
+    <form class="hero-form" id="heroForm">
+      <div class="hf-head"><h3>Book an appointment</h3><span class="hf-pill">● Booking open</span></div>
+      <p class="hf-sub">Pick a pet, a reason, a day and a time — done in under a minute.</p>
+      <div class="hf-toggle" data-hf="pet"><button type="button" class="hf-tog sel">Dog</button><button type="button" class="hf-tog">Cat</button><button type="button" class="hf-tog">Other pet</button></div>
+      <label>What do you need?</label>
+      <select id="hf-reason"><option>Routine check-up</option><option>Vaccinations</option><option>Illness or injury</option><option>Dental check</option><option>Nurse clinic</option><option>New client registration</option></select>
+      <label>Day</label>
+      <div class="hf-pills" data-hf="day"><button type="button" class="hf-pill-btn sel">Today</button><button type="button" class="hf-pill-btn">Tomorrow</button><button type="button" class="hf-pill-btn">Thursday</button><button type="button" class="hf-pill-btn">Friday</button><button type="button" class="hf-pill-btn">Saturday</button></div>
+      <label>Time</label>
+      <div class="hf-pills" data-hf="time"><button type="button" class="hf-pill-btn sel">9:00</button><button type="button" class="hf-pill-btn">10:30</button><button type="button" class="hf-pill-btn">12:00</button><button type="button" class="hf-pill-btn">14:00</button><button type="button" class="hf-pill-btn">15:30</button><button type="button" class="hf-pill-btn">17:00</button></div>
+      <label>Your pet's name</label>
+      <input id="hf-name" type="text" required placeholder="Your pet's name">
+      <button class="hf-confirm" type="submit">Confirm Booking Request →</button>
+    </form>
     <div class="side-label"><b>🐾</b> · Independent · RCVS Accredited</div>
   </div>
 </header>
@@ -324,6 +362,22 @@ document.getElementById('enqForm').addEventListener('submit',e=>{
   r=document.getElementById('f-reason').value,
   d=document.getElementById('f-day').value.trim();
   const body=encodeURIComponent('Hello Foxhall team,\n\nMy name is '+n+'.\nMy pet: '+p+'.\nI would like to book: '+r+'.\nPreferred day: '+d+'.\n\nPlease let me know a suitable time.\n\nThank you!');
+  location.href='mailto:info@foxhallvets.com?subject='+encodeURIComponent('Appointment request — '+r)+'&body='+body;
+});
+
+document.querySelectorAll('#heroForm .hf-pills, #heroForm .hf-toggle').forEach(g=>{
+  g.addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;
+    g.querySelectorAll('button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');
+  });
+});
+document.getElementById('heroForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const pick=g=>{const b=document.querySelector('#heroForm [data-hf="'+g+'"] .sel');return b?b.textContent.trim():'';};
+
+  const n=document.getElementById('hf-name').value.trim(),
+  r=document.getElementById('hf-reason').value;
+  const body=encodeURIComponent('Hello Foxhall team,\n\nMy pet: '+n+' ('+pick('pet')+').\nI would like to book: '+r+'.\nPreferred day: '+pick('day')+', '+pick('time')+'.\n\nPlease let me know a suitable time.\n\nThank you!');
   location.href='mailto:info@foxhallvets.com?subject='+encodeURIComponent('Appointment request — '+r)+'&body='+body;
 });
 </script>
