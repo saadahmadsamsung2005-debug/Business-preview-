@@ -46,18 +46,39 @@ h1 em{font-style:italic;color:var(--gold2)}
 .hstat strong{display:block;font-family:'Playfair Display',serif;font-weight:800;font-size:26px;line-height:1;color:#fff}
 .hstat strong em{font-style:normal;color:var(--gold)}
 .hstat span{display:block;margin-top:7px;font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);line-height:1.5}
-.hero-visual{position:relative;z-index:2;min-height:560px;perspective:1400px}
+.hero-visual{position:relative;z-index:2;min-height:900px;perspective:1400px}
 .halo{position:absolute;inset:6% -6% 0 4%;background:radial-gradient(closest-side,rgba(198,161,91,.5),rgba(198,161,91,.1) 55%,transparent 75%);filter:blur(10px);z-index:0}
-.hero-photo{position:absolute;top:0;right:4%;width:min(430px,78%);height:600px;object-fit:cover;z-index:1;border:1px solid rgba(198,161,91,.55);outline:6px solid rgba(12,22,38,.6);box-shadow:0 50px 90px rgba(0,0,0,.75),0 0 0 1px rgba(198,161,91,.35),0 0 90px rgba(198,161,91,.25);transform:perspective(1400px) rotateY(-14deg) rotate(4deg);transform-origin:center}
-.hero-photo-cap{position:absolute;right:4%;top:600px;z-index:1;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);transform:perspective(1400px) rotateY(-14deg) rotate(4deg)}
+.hero-photo{position:absolute;top:0;right:4%;width:min(430px,78%);height:360px;object-fit:cover;z-index:1;border:1px solid rgba(198,161,91,.55);outline:6px solid rgba(12,22,38,.6);box-shadow:0 50px 90px rgba(0,0,0,.75),0 0 0 1px rgba(198,161,91,.35),0 0 90px rgba(198,161,91,.25);transform:perspective(1400px) rotateY(-14deg) rotate(4deg);transform-origin:center}
+.hero-photo-cap{position:absolute;right:4%;top:352px;z-index:1;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);transform:perspective(1400px) rotateY(-14deg) rotate(4deg)}
 .glass{position:absolute;z-index:3;background:rgba(16,31,54,.62);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(227,201,143,.35);box-shadow:0 24px 50px rgba(0,0,0,.55);padding:18px 20px;max-width:250px}
 .glass .g-tag{font-size:10px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--gold2)}
 .glass h3{font-family:'Playfair Display',serif;font-weight:800;font-size:20px;margin:7px 0 6px;line-height:1.1}
 .glass p{font-size:12.5px;line-height:1.55;color:#d8d4cc}
 .glass.g1{top:52px;left:-4%;transform:rotate(-6deg)}
-.glass.g2{bottom:26px;right:-2%;transform:rotate(5deg)}
-.side-label{position:absolute;right:6px;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;font-size:10px;font-weight:700;letter-spacing:.42em;text-transform:uppercase;color:var(--mut);z-index:4}
+.glass.g2{top:170px;bottom:auto;right:-2%;transform:rotate(5deg)}
+.side-label{position:absolute;right:6px;top:170px;transform:none;writing-mode:vertical-rl;font-size:10px;font-weight:700;letter-spacing:.42em;text-transform:uppercase;color:var(--mut);z-index:4}
 .side-label b{color:var(--gold)}
+
+/* ---------- hero form (Deneholme model: working-looking form in the hero) ---------- */
+.hero-form{position:absolute;top:380px;left:0;right:0;z-index:2;background:#fff;color:#14201f;border-radius:6px;box-shadow:0 34px 70px rgba(0,0,0,.4);padding:22px 22px 20px;text-align:left}
+.hf-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.hf-head h3{font-family:'Playfair Display',Georgia,serif;font-weight:800;font-size:19px;line-height:1.1;color:#14201f}
+.hf-pill{flex:none;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#9a7a35;background:#9a7a351f;border-radius:999px;padding:6px 10px;white-space:nowrap}
+.hf-sub{font-size:13px;line-height:1.5;color:#5a6656;margin:8px 0 14px}
+.hf-toggle{display:flex;gap:8px;margin-bottom:4px}
+.hf-tog{flex:1;padding:11px 8px;border:1px solid #d8d3c9;border-radius:10px;background:#f7f5f0;font-family:inherit;font-size:13.5px;font-weight:700;color:#55555c;cursor:pointer;transition:.2s}
+.hf-tog.sel{background:#0c1626;color:#fff;border-color:#0c1626}
+.hero-form label{display:block;font-size:10px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:#8a867e;margin:13px 0 7px}
+.hero-form select,.hero-form input{width:100%;font-family:inherit;font-size:14.5px;padding:12px 13px;border:1px solid #d8d3c9;border-radius:10px;background:#fff;color:#14201f;outline:none}
+.hero-form select:focus,.hero-form input:focus{border-color:#9a7a35}
+.hf-pills{display:flex;flex-wrap:wrap;gap:7px}
+.hf-pill-btn{padding:9px 13px;border:1px solid #d8d3c9;border-radius:999px;background:#fff;font-family:inherit;font-size:12.5px;font-weight:600;color:#444;cursor:pointer;transition:.2s}
+.hf-pill-btn.sel{background:#0c1626;color:#fff;border-color:#0c1626}
+.hf-confirm{width:100%;margin-top:17px;padding:15px;border:none;border-radius:10px;background:#c6a15b;color:#1a1405;font-family:inherit;font-size:14px;font-weight:700;letter-spacing:.03em;cursor:pointer;transition:.25s}
+.hf-confirm:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,0,0,.25)}
+.lede s{opacity:.62;text-decoration-thickness:2px}
+.side-label{display:none}
+.hero-photo-cap{display:none}
 .marquee{background:var(--gold);overflow:hidden;padding:13px 0;white-space:nowrap}
 .marquee-track{display:inline-block;animation:mq 26s linear infinite;font-family:'Playfair Display',serif;font-weight:800;font-size:clamp(16px,2vw,23px);letter-spacing:.05em;color:#1a1405}
 .marquee-track span{padding:0 18px}
@@ -133,10 +154,12 @@ footer b{color:var(--paper);letter-spacing:.06em}
   .hero-copy{padding-top:0}
   h1{font-size:clamp(48px,13.5vw,76px)}
   .hero-visual{min-height:0;margin-top:8px}
+  .hero-form{position:relative;top:auto;margin-top:26px}
+  .hf-head{flex-direction:column;align-items:flex-start;gap:8px}
   .hero-photo{position:relative;right:auto;top:auto;width:88%;height:430px;margin-left:6%}
   .hero-photo-cap{position:relative;top:auto;right:auto;text-align:right;margin:10px 4% 0 0}
   .glass.g1{top:8px;left:0}
-  .glass.g2{bottom:-14px;right:0}
+  .glass.g2{top:280px;bottom:auto;right:0}
   .side-label{display:none}
   .watermark{font-size:110px;bottom:auto;top:38%}
   .herostats{flex-wrap:wrap}
@@ -162,8 +185,8 @@ footer b{color:var(--paper);letter-spacing:.06em}
   <div class="watermark" id="wm">BURGH THORPE</div>
   <div class="hero-copy">
     <div class="eyebrow">Boutique Law Firm · Peterborough &amp; London</div>
-    <h1>For clients who demand a <em>first-class</em> service.</h1>
-    <p class="lede">Burgh Thorpe is a boutique, appointment-only solicitors’ firm. <b>Senior lawyers, direct access, and advice given properly</b> — never rushed, never handed down the line.</p>
+    <h1>First class. <em>Or not at all.</em></h1>
+    <p class="lede">Burgh Thorpe is a boutique, appointment-only solicitors’ firm. <b>Senior lawyers, direct access, and advice given properly</b> — never rushed, never handed down the line. <s>Ring round and hope for a call back</s> — request a consultation and we confirm a time.</p>
     <div class="ctas">
       <a class="btn" href="#contact">Request a Consultation →</a>
       <a class="btn ghost" href="mailto:hello@burghthorpe.co.uk">hello@burghthorpe.co.uk</a>
@@ -188,6 +211,21 @@ footer b{color:var(--paper);letter-spacing:.06em}
       <h3>Your time, respected.</h3>
       <p>Every consultation is booked in advance, so your matter gets our full attention.</p>
     </div>
+
+    <form class="hero-form" id="heroForm">
+      <div class="hf-head"><h3>Request a consultation</h3><span class="hf-pill">● Appointment only</span></div>
+      <p class="hf-sub">Pick a matter, a day and a time — done in under a minute.</p>
+      <div class="hf-toggle" data-hf="loc"><button type="button" class="hf-tog sel">Peterborough</button><button type="button" class="hf-tog">London</button></div>
+      <label>What is it about?</label>
+      <select id="hf-matter"><option>Property & Conveyancing</option><option>Wills & Probate</option><option>Family Law</option><option>Dispute Resolution</option><option>Something else</option></select>
+      <label>Day</label>
+      <div class="hf-pills" data-hf="day"><button type="button" class="hf-pill-btn sel">Today</button><button type="button" class="hf-pill-btn">Tomorrow</button><button type="button" class="hf-pill-btn">Thursday</button><button type="button" class="hf-pill-btn">Friday</button></div>
+      <label>Time</label>
+      <div class="hf-pills" data-hf="time"><button type="button" class="hf-pill-btn sel">Morning</button><button type="button" class="hf-pill-btn">Afternoon</button></div>
+      <label>Your name</label>
+      <input id="hf-name" type="text" required placeholder="Your name">
+      <button class="hf-confirm" type="submit">Confirm Consultation Request →</button>
+    </form>
     <div class="side-label"><b>§</b> · Est. for clients who demand more</div>
   </div>
 </header>
@@ -314,6 +352,22 @@ document.getElementById('enqForm').addEventListener('submit',e=>{
   m=document.getElementById('f-msg').value.trim();
   const body=encodeURIComponent('Hello Burgh Thorpe team,\n\nMy name is '+n+'.\nMy matter concerns: '+c+'.\n\n'+m+'\n\nPlease let me know a suitable time for a consultation.\n\nThank you.');
   location.href='mailto:hello@burghthorpe.co.uk?subject='+encodeURIComponent('Consultation request — '+c)+'&body='+body;
+});
+
+document.querySelectorAll('#heroForm .hf-pills, #heroForm .hf-toggle').forEach(g=>{
+  g.addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;
+    g.querySelectorAll('button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');
+  });
+});
+document.getElementById('heroForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const pick=g=>{const b=document.querySelector('#heroForm [data-hf="'+g+'"] .sel');return b?b.textContent.trim():'';};
+
+  const n=document.getElementById('hf-name').value.trim(),
+  m=document.getElementById('hf-matter').value;
+  const body=encodeURIComponent('Hello Burgh Thorpe team,\n\nMy name is '+n+'.\nMy matter concerns: '+m+'.\nOffice: '+pick('loc')+'.\nPreferred day: '+pick('day')+', '+pick('time')+'.\n\nPlease let me know a suitable time for a consultation.\n\nThank you.');
+  location.href='mailto:hello@burghthorpe.co.uk?subject='+encodeURIComponent('Consultation request — '+m)+'&body='+body;
 });
 </script>
 </body>
