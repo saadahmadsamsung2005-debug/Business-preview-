@@ -5,27 +5,35 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Lodestar Coffee — Lower Clapton, London</title>
 <meta name="description" content="Lodestar Coffee — owner-run multi-roaster specialty coffee in Lower Clapton, London. Rotating guest roasters, hand brew, cold brew and the occasional Night Café.">
+<script>document.documentElement.className += ' js';</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --cream:#F6EFE3;
-    --cream-2:#EFE4D2;
-    --ink:#17130E;
-    --ink-soft:#3A332A;
-    --rose:#C4705A;
-    --rose-deep:#A8543F;
-    --rose-soft:#EAD3C6;
-    --night:#12100D;
+    /* Elegant palette: deep espresso + warm ivory + muted antique gold + soft sage */
+    --espresso:#17110C;
+    --espresso-2:#221A12;
+    --night:#100B07;
+    --ivory:#F4EDE1;
+    --ivory-2:#EAE0CF;
     --paper:#FBF7EE;
-    --line:rgba(23,19,14,.16);
+    --gold:#B08D4F;
+    --gold-deep:#96742F;
+    --gold-soft:#D9C49A;
+    --sage:#8A9382;
+    --sage-soft:#A9B09E;
+    --stone:#6E6257;
+    --ink-soft:#4A4036;
+    --line:rgba(23,17,12,.16);
+    --line-light:rgba(244,237,225,.18);
+    --ease-out:cubic-bezier(.16,1,.3,1);
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{
     font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
-    background:var(--cream);
-    color:var(--ink);
+    background:var(--ivory);
+    color:var(--espresso);
     -webkit-font-smoothing:antialiased;
     overflow-x:hidden;
   }
@@ -40,109 +48,158 @@
     padding:18px 28px;
     color:#fff;
     transition:background .4s,color .4s,padding .4s;
-    mix-blend-mode:normal;
   }
-  .topbar.scrolled{background:rgba(246,239,227,.94);color:var(--ink);padding:12px 28px;backdrop-filter:blur(8px);box-shadow:0 1px 0 var(--line)}
+  .topbar.scrolled{background:rgba(244,237,225,.94);color:var(--espresso);padding:12px 28px;backdrop-filter:blur(8px);box-shadow:0 1px 0 var(--line)}
   .topbar .brand{font-weight:700;letter-spacing:.22em;font-size:14px;text-transform:uppercase}
   .topbar .brand small{display:block;font-weight:500;letter-spacing:.3em;font-size:9px;opacity:.75;margin-top:2px}
   .topbar nav{display:flex;gap:26px;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase}
   .topbar nav a{text-decoration:none;opacity:.9}
-  .topbar nav a:hover{opacity:1;color:var(--rose-deep)}
+  .topbar nav a:hover{opacity:1;color:var(--gold-deep)}
   .topbar .visit-btn{border:1px solid currentColor;border-radius:999px;padding:8px 16px;text-decoration:none;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
 
-  /* ---------- hero ---------- */
-  .hero{position:relative;height:100svh;min-height:640px;overflow:hidden;background:var(--night)}
-  .hero .bg{position:absolute;inset:-6% 0;width:100%;height:112%;object-fit:cover;object-position:center 38%;
-    animation:kenburns 24s ease-in-out infinite alternate;will-change:transform}
-  @keyframes kenburns{from{transform:scale(1.02) translateY(0)}to{transform:scale(1.12) translateY(-1.5%)}}
-  .hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,8,6,.42) 0%,rgba(10,8,6,.08) 42%,rgba(10,8,6,.55) 100%)}
-  .hero .inner{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding:0 5vw 9vh;color:#fff}
-  .hero .kicker{font-size:12px;font-weight:700;letter-spacing:.34em;text-transform:uppercase;opacity:.92;margin-bottom:18px}
-  .hero h1{
-    font-family:'Fraunces',Georgia,serif;font-weight:500;
-    font-size:clamp(52px,10.5vw,148px);line-height:.94;letter-spacing:-.015em;
-    text-wrap:balance;
-  }
-  .hero h1 em{font-style:italic;font-weight:300;color:#F3D9C8}
-  .hero .sub{margin-top:22px;font-size:clamp(15px,1.6vw,20px);font-weight:500;letter-spacing:.06em;max-width:640px;line-height:1.5}
-  .hero .sub strong{color:#F3D9C8}
-  .hero .scroll-cue{position:absolute;right:5vw;bottom:9vh;z-index:2;color:#fff;font-size:11px;letter-spacing:.3em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:10px;opacity:.9}
-  .hero .scroll-cue span{writing-mode:vertical-rl}
-  .hero .scroll-cue::after{content:"";width:1px;height:56px;background:#fff;animation:drip 1.8s ease-in-out infinite}
-  @keyframes drip{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+  /* ---------- 3D / reveal system ----------
+     All hidden initial states live under html.js, so with JS disabled
+     (or if observers fail) every section is fully readable. */
+  .js .rv{opacity:0;transform:translateY(56px) rotateX(14deg);transform-origin:50% 0;
+    transition:opacity 1s ease var(--d,0s),transform 1.1s var(--ease-out) var(--d,0s)}
+  .js .rv.in{opacity:1;transform:none}
+  .js .rv-3d{opacity:0;transform:translateY(70px) rotateX(16deg) translateZ(-60px);
+    transition:opacity 1s ease var(--d,0s),transform 1.1s var(--ease-out) var(--d,0s)}
+  .js .rv-3d.in{opacity:1;transform:none}
+  .js .rv-row{opacity:0;transform:translateY(24px) rotateX(8deg);transform-origin:50% 0;
+    transition:opacity .9s ease var(--d,0s),transform 1s var(--ease-out) var(--d,0s)}
+  .js .rv-row.in{opacity:1;transform:none}
+  .js .load-fade{opacity:0;transform:translateY(24px);
+    transition:opacity 1s ease var(--d,0s),transform 1.1s var(--ease-out) var(--d,0s)}
+  body.loaded .load-fade{opacity:1;transform:none}
 
-  /* ---------- generic reveal ---------- */
-  .rv{opacity:0;transform:translateY(34px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
-  .rv.in{opacity:1;transform:none}
-  .rv-d1{transition-delay:.12s}.rv-d2{transition-delay:.24s}.rv-d3{transition-delay:.36s}
-
-  .eyebrow{font-size:12px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--rose-deep)}
+  .eyebrow{font-size:12px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--gold-deep)}
   .bigline{
     font-family:'Fraunces',Georgia,serif;font-weight:500;
     font-size:clamp(38px,6.2vw,84px);line-height:1.02;letter-spacing:-.01em;
     text-wrap:balance;
   }
   .bigline em{font-style:italic;font-weight:300}
+  .plx{transform:scale(1.15);will-change:transform}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;height:100svh;min-height:660px;overflow:hidden;background:var(--night);perspective:1200px}
+  .hero .bg{position:absolute;inset:-6% 0;width:100%;height:112%;object-fit:cover;object-position:center 38%;will-change:transform}
+  .hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,8,6,.42) 0%,rgba(10,8,6,.08) 42%,rgba(10,8,6,.55) 100%)}
+  .hero .inner{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding:0 5vw 9vh;color:#fff;will-change:transform,opacity}
+  .hero .kicker{font-size:12px;font-weight:700;letter-spacing:.34em;text-transform:uppercase;opacity:.92;margin-bottom:18px}
+  .hero h1{
+    font-family:'Fraunces',Georgia,serif;font-weight:500;
+    font-size:clamp(56px,11vw,150px);line-height:.94;letter-spacing:-.015em;
+    text-wrap:balance;
+  }
+  .hero h1 .line{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+  .hero h1 .w{display:inline-block;will-change:transform}
+  .js .hero h1 .w{transform:translateY(112%) rotate(3deg);transition:transform 1.15s var(--ease-out) var(--d,0s)}
+  body.loaded .hero h1 .w{transform:translateY(0) rotate(0deg)}
+  .hero h1 em{font-style:italic;font-weight:300;color:var(--gold-soft)}
+  .hero .sub{margin-top:22px;font-size:clamp(15px,1.6vw,20px);font-weight:500;letter-spacing:.06em;max-width:640px;line-height:1.5}
+  .hero .sub strong{color:var(--gold-soft)}
+  /* hero action — first, per the hero rule */
+  .hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+  .btn-gold{
+    display:inline-block;background:var(--gold);color:var(--night);
+    border-radius:999px;padding:16px 30px;text-decoration:none;
+    font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
+    box-shadow:0 14px 34px rgba(0,0,0,.35);
+    transition:transform .35s var(--ease-out),background .3s,box-shadow .35s var(--ease-out);
+  }
+  .btn-gold:hover{background:var(--gold-soft);transform:translateY(-2px);box-shadow:0 20px 40px rgba(0,0,0,.4)}
+  .btn-ghost{
+    display:inline-block;color:#fff;border:1px solid rgba(255,255,255,.65);
+    border-radius:999px;padding:16px 28px;text-decoration:none;
+    font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
+    backdrop-filter:blur(4px);
+    transition:background .3s,color .3s,transform .35s var(--ease-out);
+  }
+  .btn-ghost:hover{background:#fff;color:var(--night);transform:translateY(-2px)}
+  .hero .scroll-cue{position:absolute;right:5vw;bottom:9vh;z-index:2;color:#fff;font-size:11px;letter-spacing:.3em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:10px;opacity:.9}
+  .hero .scroll-cue span{writing-mode:vertical-rl}
+  .hero .scroll-cue::after{content:"";width:1px;height:56px;background:#fff;animation:drip 1.8s ease-in-out infinite}
+  @keyframes drip{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+  /* floating product card — the coffee, in 3D, drifting with scroll + pointer */
+  .hero-card{
+    position:absolute;z-index:3;right:5vw;top:15vh;width:min(320px,30vw);
+    background:var(--paper);border-radius:18px;padding:12px 12px 16px;
+    box-shadow:0 30px 70px rgba(0,0,0,.5);
+    transform:rotate(3deg);transform-style:preserve-3d;will-change:transform;
+  }
+  .hero-card img{width:100%;height:230px;object-fit:cover;border-radius:12px}
+  .hero-card figcaption{padding:14px 6px 0;color:var(--espresso)}
+  .hero-card figcaption b{font-family:'Fraunces',Georgia,serif;font-size:19px;font-weight:600;display:block}
+  .hero-card figcaption span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--stone);font-weight:600}
+  .hero-card .tag{
+    position:absolute;top:-14px;left:-14px;background:var(--gold);color:var(--night);
+    font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+    padding:8px 14px;border-radius:999px;box-shadow:0 10px 24px rgba(0,0,0,.35);
+  }
 
   /* ---------- café / window seat ---------- */
-  .window-seat{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:var(--night)}
-  .window-seat .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;transform:scale(1.06)}
+  .window-seat{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:var(--night);perspective:1200px}
+  .window-seat .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
   .window-seat .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,8,6,.28) 0%,rgba(10,8,6,0) 40%,rgba(10,8,6,.72) 100%)}
   .window-seat .inner{position:relative;z-index:2;padding:12vh 5vw 10vh;color:#fff;width:100%}
+  .window-seat .eyebrow{text-shadow:0 1px 14px rgba(0,0,0,.55)}
   .window-seat .bigline{max-width:12ch}
   .window-seat p{margin-top:26px;max-width:560px;font-size:clamp(15px,1.5vw,18px);line-height:1.75;color:rgba(255,255,255,.92)}
-  .window-seat p strong{color:#F3D9C8}
+  .window-seat p strong{color:var(--gold-soft)}
   .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
   .chip{border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:8px 16px;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;backdrop-filter:blur(4px)}
 
   /* ---------- roasters ---------- */
-  .roasters{background:var(--cream);padding:14vh 5vw}
+  .roasters{background:var(--ivory);padding:14vh 5vw}
   .roasters .head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;margin-bottom:56px}
   .roasters .head p{max-width:420px;font-size:16px;line-height:1.7;color:var(--ink-soft)}
-  .roast-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .roast-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;perspective:1400px}
   .roast-card{
     background:var(--paper);border:1px solid var(--line);border-radius:20px;
     padding:30px 26px 28px;min-height:300px;display:flex;flex-direction:column;
-    transition:transform .35s ease,box-shadow .35s ease;
+    transform-style:preserve-3d;
+    transition:transform .5s var(--ease-out),box-shadow .5s ease;
   }
-  .roast-card:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(23,19,14,.14)}
-  .roast-card .num{font-size:12px;font-weight:700;letter-spacing:.28em;color:var(--rose-deep)}
+  .roast-card.in:hover{transform:translateY(-8px) translateZ(24px);box-shadow:0 26px 50px rgba(23,17,12,.16)}
+  .roast-card .num{font-size:12px;font-weight:700;letter-spacing:.28em;color:var(--gold-deep)}
   .roast-card h3{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:30px;margin:14px 0 6px;letter-spacing:-.01em}
-  .roast-card .origin{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);opacity:.75}
+  .roast-card .origin{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--stone)}
   .roast-card .beans{margin-top:auto;padding-top:22px;border-top:1px solid var(--line)}
   .roast-card .beans span{display:block;font-size:14.5px;line-height:1.65;color:var(--ink-soft)}
-  .roast-card .beans span b{color:var(--ink)}
+  .roast-card .beans span b{color:var(--espresso)}
   .roast-note{margin-top:26px;font-size:14px;color:var(--ink-soft);display:flex;align-items:center;gap:10px}
-  .roast-note::before{content:"";width:34px;height:1px;background:var(--rose-deep);flex:none}
+  .roast-note::before{content:"";width:34px;height:1px;background:var(--gold-deep);flex:none}
   .roast-photo{margin-top:56px;border-radius:20px;overflow:hidden;position:relative}
   .roast-photo img{width:100%;height:460px;object-fit:cover;object-position:center 30%}
   .roast-photo figcaption{
     position:absolute;left:24px;bottom:22px;color:#fff;font-size:13px;font-weight:600;
-    letter-spacing:.14em;text-transform:uppercase;background:rgba(10,8,6,.55);
+    letter-spacing:.14em;text-transform:uppercase;background:rgba(16,11,7,.55);
     padding:10px 16px;border-radius:999px;backdrop-filter:blur(4px);
   }
 
-  /* ---------- menu ---------- */
-  .menu{background:var(--rose-soft);padding:14vh 5vw}
+  /* ---------- menu (deep espresso) ---------- */
+  .menu{background:var(--espresso);color:var(--ivory);padding:14vh 5vw}
   .menu .wrap{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1fr 1.15fr;gap:64px;align-items:start}
   .menu .photo{border-radius:20px;overflow:hidden;position:sticky;top:110px}
   .menu .photo img{width:100%;height:640px;object-fit:cover}
   .menu h2{margin:16px 0 10px}
-  .menu .lede{font-size:16px;line-height:1.7;color:var(--ink-soft);max-width:480px;margin-bottom:44px}
-  .menu-list{border-top:1px solid rgba(23,19,14,.22)}
-  .menu-row{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:22px 4px;border-bottom:1px solid rgba(23,19,14,.22)}
-  .menu-row .name{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:clamp(21px,2.4vw,28px);letter-spacing:-.01em}
-  .menu-row .desc{font-size:13.5px;color:var(--ink-soft);margin-top:4px;line-height:1.55;max-width:420px}
-  .menu-row .price{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:clamp(20px,2.2vw,26px);color:var(--rose-deep);white-space:nowrap}
-  .menu-row .noprice{font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft);opacity:.55;white-space:nowrap}
-  .menu .foot{margin-top:30px;font-size:14px;line-height:1.7;color:var(--ink-soft)}
-  .menu .foot b{color:var(--ink)}
+  .menu .lede{font-size:16px;line-height:1.7;color:rgba(244,237,225,.72);max-width:480px;margin-bottom:44px}
+  .menu-list{border-top:1px solid var(--line-light);perspective:900px}
+  .menu-row{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:22px 4px;border-bottom:1px solid var(--line-light)}
+  .menu-row .name{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:clamp(21px,2.4vw,28px);letter-spacing:-.01em;color:var(--ivory)}
+  .menu-row .desc{font-size:13.5px;color:rgba(244,237,225,.66);margin-top:4px;line-height:1.55;max-width:420px}
+  .menu-row .price{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:clamp(20px,2.2vw,26px);color:var(--gold-soft);white-space:nowrap}
+  .menu-row .noprice{font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:rgba(244,237,225,.55);white-space:nowrap}
+  .menu .foot{margin-top:30px;font-size:14px;line-height:1.7;color:rgba(244,237,225,.66)}
+  .menu .foot b{color:var(--ivory)}
 
   /* ---------- night café ---------- */
   .night{position:relative;background:var(--night);color:#fff;overflow:hidden}
   .night .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5;object-position:center 60%}
   .night .inner{position:relative;z-index:2;padding:16vh 5vw;text-align:center}
-  .night .eyebrow{color:#F3D9C8}
+  .night .eyebrow{color:var(--gold-soft)}
   .night h2{margin:18px auto 0;max-width:16ch}
   .night p{margin:26px auto 0;max-width:520px;font-size:clamp(15px,1.5vw,18px);line-height:1.75;color:rgba(255,255,255,.88)}
   .night .ig-btn{
@@ -151,37 +208,43 @@
     font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;
     transition:background .3s,color .3s;
   }
-  .night .ig-btn:hover{background:#fff;color:var(--night)}
+  .night .ig-btn:hover{background:var(--gold);border-color:var(--gold);color:var(--night)}
 
   /* ---------- visit ---------- */
-  .visit{background:var(--cream);padding:14vh 5vw}
+  .visit{background:var(--ivory);padding:14vh 5vw}
   .visit .wrap{max-width:1180px;margin:0 auto}
   .visit .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;margin-top:56px}
   .hours{border-top:1px solid var(--line)}
   .hours .row{display:flex;justify-content:space-between;padding:15px 2px;border-bottom:1px solid var(--line);font-size:16px}
   .hours .row .day{font-weight:600}
-  .hours .row.closed{color:var(--rose-deep)}
-  .hours .row.closed .day{color:var(--ink)}
+  .hours .row.closed{color:var(--gold-deep)}
+  .hours .row.closed .day{color:var(--espresso)}
   .visit .addr{font-family:'Fraunces',Georgia,serif;font-size:clamp(24px,2.8vw,34px);line-height:1.25;font-weight:500;margin-bottom:8px}
   .visit .addr small{display:block;font-family:'Inter',sans-serif;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:14px;font-weight:700}
   .visit .meta{font-size:15px;line-height:1.8;color:var(--ink-soft);margin-top:18px}
-  .visit .meta b{color:var(--ink)}
+  .visit .meta b{color:var(--espresso)}
   .badges{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
   .badge{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px;font-size:13.5px;line-height:1.5;flex:1;min-width:180px}
   .badge b{display:block;font-family:'Fraunces',Georgia,serif;font-size:22px;margin-bottom:2px}
-  .badge .stars{color:var(--rose-deep);letter-spacing:.08em}
+  .badge .stars{color:var(--gold-deep);letter-spacing:.08em}
   .ig-line{margin-top:34px;font-size:15px;line-height:1.7;color:var(--ink-soft)}
-  .ig-line a{font-weight:700;color:var(--rose-deep);text-decoration:none;border-bottom:1px solid var(--rose-deep)}
+  .ig-line a{font-weight:700;color:var(--gold-deep);text-decoration:none;border-bottom:1px solid var(--gold-deep)}
   .hours-note{margin-top:16px;font-size:13.5px;color:var(--ink-soft);opacity:.85}
 
   /* ---------- footer ---------- */
-  footer{background:var(--ink);color:#fff;padding:64px 5vw 40px}
+  footer{background:var(--night);color:#fff;padding:64px 5vw 40px}
   footer .f-top{display:flex;justify-content:space-between;align-items:flex-start;gap:32px;flex-wrap:wrap}
   footer .f-brand{font-family:'Fraunces',Georgia,serif;font-size:clamp(30px,4vw,44px);font-weight:500;letter-spacing:-.01em}
-  footer .f-brand em{font-style:italic;font-weight:300;color:#F3D9C8}
+  footer .f-brand em{font-style:italic;font-weight:300;color:var(--gold-soft)}
   footer .f-addr{font-size:14px;line-height:1.8;color:rgba(255,255,255,.75);text-align:right}
   footer .f-addr a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.5)}
   footer .f-bottom{margin-top:48px;padding-top:22px;border-top:1px solid rgba(255,255,255,.16);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+
+  @media (prefers-reduced-motion: reduce){
+    .js .rv,.js .rv-3d,.js .rv-row,.js .load-fade,.js .hero h1 .w{opacity:1!important;transform:none!important;transition:none!important}
+    .hero .scroll-cue::after{animation:none}
+    html{scroll-behavior:auto}
+  }
 
   @media (max-width:900px){
     .roast-grid{grid-template-columns:1fr 1fr}
@@ -190,12 +253,21 @@
     .menu .photo img{height:380px}
     .visit .grid{grid-template-columns:1fr;gap:44px}
     .roast-photo img{height:320px}
+    .hero-card{width:230px;top:12vh}
+    .hero-card img{height:160px}
   }
   @media (max-width:600px){
     .topbar{padding:14px 18px}
     .topbar nav{display:none}
+    .hero{min-height:620px}
     .hero .inner{padding-bottom:11vh}
     .hero .scroll-cue{display:none}
+    .hero-card{width:158px;top:11vh;right:4vw;padding:8px 8px 10px;border-radius:12px}
+    .hero-card img{height:104px;border-radius:8px}
+    .hero-card figcaption{padding:8px 2px 0}
+    .hero-card figcaption b{font-size:14px}
+    .hero-card figcaption span{font-size:9px}
+    .hero-card .tag{top:-10px;left:-8px;font-size:9px;padding:6px 10px}
     .roast-grid{grid-template-columns:1fr}
     .roast-card{min-height:0}
     .window-seat .inner{padding:10vh 6vw 9vh}
@@ -203,6 +275,7 @@
     .night .inner{padding:13vh 6vw}
     footer .f-addr{text-align:left}
     .menu-row .desc{max-width:240px}
+    .hero-cta .btn-gold,.hero-cta .btn-ghost{padding:14px 22px}
   }
 </style>
 </head>
@@ -220,26 +293,40 @@
 </header>
 
 <!-- 1 · HERO — city view -->
-<section class="hero">
-  <img class="bg" src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?q=80&w=2400&auto=format&fit=crop" alt="London at dawn — the River Thames, Tower Bridge and the city skyline">
+<section class="hero" id="hero">
+  <img class="bg" id="heroBg" src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?q=80&w=2400&auto=format&fit=crop" alt="London at dawn — the River Thames, Tower Bridge and the city skyline">
   <div class="shade"></div>
-  <div class="inner">
-    <div class="kicker rv">Specialty Coffee · Lower Clapton · London</div>
-    <h1 class="rv rv-d1">Good morning,<br><em>Lodestar.</em></h1>
-    <p class="sub rv rv-d2">London never slows down. <strong>So we do.</strong> One cup at a time, brewed the slow way — in the middle of the city that never stops.</p>
+
+  <figure class="hero-card" id="heroCard">
+    <span class="tag">Hand brew</span>
+    <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?q=80&w=1200&auto=format&fit=crop" alt="Slow pour-over brewing — water spiralling through a Chemex">
+    <figcaption><b>Poured slow, by hand</b><span>Today's roasters · At the bar</span></figcaption>
+  </figure>
+
+  <div class="inner" id="heroInner">
+    <div class="kicker load-fade" style="--d:.05s">Specialty Coffee · Lower Clapton · London</div>
+    <h1>
+      <span class="line"><span class="w" style="--d:.08s">Good</span> <span class="w" style="--d:.16s">morning,</span></span>
+      <span class="line"><span class="w" style="--d:.26s"><em>Lodestar.</em></span></span>
+    </h1>
+    <p class="sub load-fade" style="--d:.42s">London never slows down. <strong>So we do.</strong> One cup at a time, brewed the slow way — in the middle of the city that never stops.</p>
+    <div class="hero-cta load-fade" style="--d:.55s">
+      <a class="btn-gold" href="#visit">Find us in Clapton ↓</a>
+      <a class="btn-ghost" href="https://www.instagram.com/lodestarcoffee" target="_blank" rel="noopener">@lodestarcoffee</a>
+    </div>
   </div>
   <div class="scroll-cue"><span>Scroll</span></div>
 </section>
 
 <!-- 2 · THE CAFÉ -->
 <section class="window-seat" id="cafe">
-  <img class="bg" src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?q=80&w=2000&auto=format&fit=crop" alt="A quiet table by the window, plants and coffee in the morning light">
+  <img class="bg plx" data-plx="-0.08" src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?q=80&w=2000&auto=format&fit=crop" alt="A quiet table by the window, plants and coffee in the morning light">
   <div class="shade"></div>
   <div class="inner">
-    <div class="eyebrow rv" style="color:#F3D9C8">The Café</div>
-    <h2 class="bigline rv rv-d1" style="margin-top:16px">Take the window seat. Stay as long as the light does.</h2>
-    <p class="rv rv-d2">Lodestar is a small, owner-run coffee shop on Clarence Road in Lower Clapton — run by <strong>Bugra &amp; Gizem</strong>, five years in. Japanese-minimal, bright and plant-filled. No rush, no noise — just good coffee and a seat by the glass.</p>
-    <div class="chips rv rv-d3">
+    <div class="eyebrow rv" style="color:var(--gold-soft)">The Café</div>
+    <h2 class="bigline rv" style="--d:.1s;margin-top:16px">Take the window seat. Stay as long as the light does.</h2>
+    <p class="rv" style="--d:.2s">Lodestar is a small, owner-run coffee shop on Clarence Road in Lower Clapton — run by <strong>Bugra &amp; Gizem</strong>, five years in. Japanese-minimal, bright and plant-filled. No rush, no noise — just good coffee and a seat by the glass.</p>
+    <div class="chips rv" style="--d:.3s">
       <span class="chip">Owner-run</span>
       <span class="chip">Rotating roasters</span>
       <span class="chip">Japanese-minimal</span>
@@ -253,13 +340,13 @@
   <div class="head">
     <div>
       <div class="eyebrow rv">This Week's Roasters</div>
-      <h2 class="bigline rv rv-d1" style="margin-top:14px">Never the same<br><em>coffee twice.</em></h2>
+      <h2 class="bigline rv" style="--d:.1s;margin-top:14px">Never the same<br><em>coffee twice.</em></h2>
     </div>
-    <p class="rv rv-d2">We brew what we love — rotating the world's finest roasteries through the bar. The line-up changes, the standard doesn't.</p>
+    <p class="rv" style="--d:.2s">We brew what we love — rotating the world's finest roasteries through the bar. The line-up changes, the standard doesn't.</p>
   </div>
 
   <div class="roast-grid">
-    <article class="roast-card rv">
+    <article class="roast-card rv-3d">
       <div class="num">01</div>
       <h3>DAK</h3>
       <div class="origin">Amsterdam</div>
@@ -268,7 +355,7 @@
         <span><b>Poppy Soda</b> — Colombia</span>
       </div>
     </article>
-    <article class="roast-card rv rv-d1">
+    <article class="roast-card rv-3d" style="--d:.1s">
       <div class="num">02</div>
       <h3>People Possession</h3>
       <div class="origin">Paris</div>
@@ -277,7 +364,7 @@
         <span><b>Costa Rica</b> — single origin</span>
       </div>
     </article>
-    <article class="roast-card rv rv-d2">
+    <article class="roast-card rv-3d" style="--d:.2s">
       <div class="num">03</div>
       <h3>Catalyst</h3>
       <div class="origin">Guest roaster</div>
@@ -286,7 +373,7 @@
         <span>Ethiopia &amp; Uganda</span>
       </div>
     </article>
-    <article class="roast-card rv rv-d3">
+    <article class="roast-card rv-3d" style="--d:.3s">
       <div class="num">04</div>
       <h3>Tanat</h3>
       <div class="origin">Guest roaster</div>
@@ -300,7 +387,7 @@
   <p class="roast-note rv">The roasters rotate — ask at the bar what's on today.</p>
 
   <figure class="roast-photo rv">
-    <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?q=80&w=2000&auto=format&fit=crop" alt="Slow pour-over brewing — water spiralling through a Chemex">
+    <img class="plx" data-plx="-0.05" src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?q=80&w=2000&auto=format&fit=crop" alt="Slow pour-over brewing — water spiralling through a Chemex">
     <figcaption>This is the part we don't rush</figcaption>
   </figure>
 </section>
@@ -309,57 +396,57 @@
 <section class="menu" id="menu">
   <div class="wrap">
     <div class="photo rv">
-      <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?q=80&w=1600&auto=format&fit=crop" alt="Milk being poured into a flat white — latte art forming">
+      <img class="plx" data-plx="-0.06" src="https://images.unsplash.com/photo-1541167760496-1628856ab772?q=80&w=1600&auto=format&fit=crop" alt="Milk being poured into a flat white — latte art forming">
     </div>
     <div>
       <div class="eyebrow rv">The Menu</div>
-      <h2 class="bigline rv rv-d1">Slow coffee,<br><em>simple menu.</em></h2>
-      <p class="lede rv rv-d2">Espresso drinks on the machine, filter by hand, cold brew when the sun's out — and something sweet from the pastry case.</p>
+      <h2 class="bigline rv" style="--d:.1s">Slow coffee,<br><em>simple menu.</em></h2>
+      <p class="lede rv" style="--d:.2s">Espresso drinks on the machine, filter by hand, cold brew when the sun's out — and something sweet from the pastry case.</p>
 
-      <div class="menu-list rv rv-d2">
-        <div class="menu-row">
+      <div class="menu-list">
+        <div class="menu-row rv-row">
           <div>
             <div class="name">Espresso</div>
             <div class="desc">Short, bright, the base of everything we pour.</div>
           </div>
           <div class="noprice">At the bar</div>
         </div>
-        <div class="menu-row">
+        <div class="menu-row rv-row" style="--d:.08s">
           <div>
             <div class="name">Flat White</div>
             <div class="desc">Silky steamed milk over a double shot.</div>
           </div>
           <div class="noprice">At the bar</div>
         </div>
-        <div class="menu-row">
+        <div class="menu-row rv-row" style="--d:.16s">
           <div>
             <div class="name">Cortado</div>
             <div class="desc">Equal parts espresso and warm milk. Small, strong, balanced.</div>
           </div>
           <div class="noprice">At the bar</div>
         </div>
-        <div class="menu-row">
+        <div class="menu-row rv-row" style="--d:.24s">
           <div>
             <div class="name">Batch Brew</div>
             <div class="desc">The day's rotating coffee, brewed in the batch — ask what's on.</div>
           </div>
           <div class="noprice">At the bar</div>
         </div>
-        <div class="menu-row">
+        <div class="menu-row rv-row" style="--d:.32s">
           <div>
             <div class="name">Hand Brew</div>
             <div class="desc">Poured slowly by hand — your pick of the week's roasters.</div>
           </div>
           <div class="price">£8</div>
         </div>
-        <div class="menu-row">
+        <div class="menu-row rv-row" style="--d:.4s">
           <div>
             <div class="name">Cold Brew</div>
             <div class="desc">Colombia — Nestor Lasso &amp; Jairo Arcila. Passion fruit, peach, milk chocolate.</div>
           </div>
           <div class="price">£4 – £4.50</div>
         </div>
-        <div class="menu-row">
+        <div class="menu-row rv-row" style="--d:.48s">
           <div>
             <div class="name">Almond Croissant</div>
             <div class="desc">From the pastry case, while they last.</div>
@@ -375,12 +462,12 @@
 
 <!-- 5 · NIGHT CAFÉ -->
 <section class="night" id="night">
-  <img class="bg" src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?q=80&w=2000&auto=format&fit=crop" alt="The café after dark — warm lights, wooden tables, coffee on the bar">
+  <img class="bg plx" data-plx="-0.1" src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?q=80&w=2000&auto=format&fit=crop" alt="The café after dark — warm lights, wooden tables, coffee on the bar">
   <div class="inner">
     <div class="eyebrow rv">Night Café</div>
-    <h2 class="bigline rv rv-d1">Sometimes, we<br><em>stay up late.</em></h2>
-    <p class="rv rv-d2">Every so often Lodestar turns into a Night Café — evenings, different light, same coffee. Dates are announced on Instagram, never anywhere else.</p>
-    <a class="ig-btn rv rv-d3" href="https://www.instagram.com/lodestarcoffee" target="_blank" rel="noopener">@lodestarcoffee — follow for dates</a>
+    <h2 class="bigline rv" style="--d:.1s">Sometimes, we<br><em>stay up late.</em></h2>
+    <p class="rv" style="--d:.2s">Every so often Lodestar turns into a Night Café — evenings, different light, same coffee. Dates are announced on Instagram, never anywhere else.</p>
+    <a class="ig-btn rv" style="--d:.3s" href="https://www.instagram.com/lodestarcoffee" target="_blank" rel="noopener">@lodestarcoffee — follow for dates</a>
   </div>
 </section>
 
@@ -388,10 +475,10 @@
 <section class="visit" id="visit">
   <div class="wrap">
     <div class="eyebrow rv">Visit</div>
-    <h2 class="bigline rv rv-d1" style="margin-top:14px">Come find us<br><em>in Clapton.</em></h2>
+    <h2 class="bigline rv" style="--d:.1s;margin-top:14px">Come find us<br><em>in Clapton.</em></h2>
 
     <div class="grid">
-      <div class="rv rv-d1">
+      <div class="rv" style="--d:.1s">
         <div class="addr">
           <small>Find us here</small>
           163 Clarence Road<br>
@@ -405,7 +492,7 @@
         <p class="ig-line">No website. Everything lives on Instagram: <a href="https://www.instagram.com/lodestarcoffee" target="_blank" rel="noopener">@lodestarcoffee</a></p>
       </div>
 
-      <div class="rv rv-d2">
+      <div class="rv" style="--d:.2s">
         <div class="hours">
           <div class="row"><span class="day">Monday</span><span>8am – 4pm</span></div>
           <div class="row"><span class="day">Tuesday</span><span>8am – 4pm</span></div>
@@ -437,26 +524,94 @@
 </footer>
 
 <script>
-  // Top bar turns solid after scrolling past the hero
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var bar = document.getElementById('topbar');
-  function onScroll(){
-    bar.classList.toggle('scrolled', window.scrollY > window.innerHeight * 0.55);
-    // gentle hero parallax drift
-    var heroBg = document.querySelector('.hero .bg');
-    if (heroBg && window.scrollY < window.innerHeight) {
-      heroBg.style.transform = 'translateY(' + (window.scrollY * 0.18) + 'px)';
-    }
+  var hero = document.getElementById('hero');
+  var heroBg = document.getElementById('heroBg');
+  var heroInner = document.getElementById('heroInner');
+  var heroCard = document.getElementById('heroCard');
+  var heroWords = Array.prototype.slice.call(document.querySelectorAll('.hero h1 .w'));
+
+  /* Hero load-in */
+  function markLoaded(){ document.body.classList.add('loaded'); }
+  window.addEventListener('load', markLoaded);
+  setTimeout(markLoaded, 900); /* safety: never wait on slow fonts */
+
+  /* Scroll reveals — with fallbacks so nothing can stay invisible */
+  function revealAll(){
+    document.querySelectorAll('.rv,.rv-3d,.rv-row').forEach(function(el){ el.classList.add('in'); });
   }
-  window.addEventListener('scroll', onScroll, {passive:true});
+  if (!('IntersectionObserver' in window) || reduce) {
+    revealAll();
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold: 0.12, rootMargin: '0px 0px -6% 0px'});
+    document.querySelectorAll('.rv,.rv-3d,.rv-row').forEach(function(el){ io.observe(el); });
+  }
+
+  /* ---- Smooth 3D scroll engine: lerped scroll + layered parallax ---- */
+  var targetY = window.scrollY || 0, smoothY = targetY;
+  var mouseX = 0, mouseY = 0, smX = 0, smY = 0;
+  var plx = Array.prototype.slice.call(document.querySelectorAll('[data-plx]'));
+
+  hero.addEventListener('pointermove', function(e){
+    var r = hero.getBoundingClientRect();
+    mouseX = (e.clientX - r.left) / r.width - 0.5;
+    mouseY = (e.clientY - r.top) / r.height - 0.5;
+  });
+  hero.addEventListener('pointerleave', function(){ mouseX = 0; mouseY = 0; });
+
+  function onScroll(){
+    targetY = window.scrollY || 0;
+    bar.classList.toggle('scrolled', targetY > window.innerHeight * 0.55);
+  }
+  window.addEventListener('scroll', onScroll, {passive: true});
   onScroll();
 
-  // Scroll reveals
-  var io = new IntersectionObserver(function(entries){
-    entries.forEach(function(e){
-      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-    });
-  }, {threshold: 0.12});
-  document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+  function tick(){
+    smoothY += (targetY - smoothY) * 0.09;      /* buttery lerp */
+    smX += (mouseX - smX) * 0.06;
+    smY += (mouseY - smY) * 0.06;
+    var vh = window.innerHeight;
+
+    if (smoothY < vh * 1.25) {
+      /* hero background: slow drift + gentle scale-up */
+      if (heroBg) heroBg.style.transform =
+        'translate3d(0,' + (smoothY * 0.22).toFixed(1) + 'px,0) scale(' + (1.12 + smoothY * 0.00012).toFixed(4) + ')';
+      /* hero copy: rises away and fades as you scroll */
+      if (heroInner) {
+        heroInner.style.transform = 'translate3d(0,' + (smoothY * 0.28).toFixed(1) + 'px,0)';
+        heroInner.style.opacity = Math.max(0, 1 - smoothY / (vh * 0.82)).toFixed(3);
+      }
+      /* hero words drift at different depths while scrolling */
+      for (var w = 0; w < heroWords.length; w++) {
+        var depth = 0.02 + w * 0.035;
+        heroWords[w].style.translate = '0 ' + (smoothY * depth).toFixed(1) + 'px';
+      }
+      /* floating coffee card: counter-drift + 3D tilt (scroll + pointer) */
+      if (heroCard) heroCard.style.transform =
+        'translate3d(0,' + (smoothY * -0.1).toFixed(1) + 'px,0) rotate(3deg)' +
+        ' rotateX(' + (-smY * 7).toFixed(2) + 'deg)' +
+        ' rotateY(' + (smX * 9 + Math.min(8, smoothY * 0.008)).toFixed(2) + 'deg)';
+    }
+
+    /* layered parallax: each photo moves at its own speed */
+    for (var i = 0; i < plx.length; i++) {
+      var el = plx[i], r = el.getBoundingClientRect();
+      if (r.bottom > -100 && r.top < vh + 100) {
+        var sp = parseFloat(el.getAttribute('data-plx'));
+        var off = (r.top + r.height / 2 - vh / 2) * sp;
+        el.style.transform = 'translate3d(0,' + off.toFixed(1) + 'px,0) scale(1.15)';
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+  if (!reduce) requestAnimationFrame(tick);
+})();
 </script>
 </body>
 </html>
