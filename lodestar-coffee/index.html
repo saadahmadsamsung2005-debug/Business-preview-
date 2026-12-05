@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lodestar Coffee — Lower Clapton, London</title>
+<meta name="description" content="Lodestar Coffee — owner-run multi-roaster specialty coffee in Lower Clapton, London. Rotating guest roasters, hand brew, cold brew and the occasional Night Café.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F6EFE3;
+    --cream-2:#EFE4D2;
+    --ink:#17130E;
+    --ink-soft:#3A332A;
+    --rose:#C4705A;
+    --rose-deep:#A8543F;
+    --rose-soft:#EAD3C6;
+    --night:#12100D;
+    --paper:#FBF7EE;
+    --line:rgba(23,19,14,.16);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  .serif{font-family:'Fraunces',Georgia,'Times New Roman',serif}
+  img{display:block;max-width:100%}
+  a{color:inherit}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    display:flex;justify-content:space-between;align-items:center;
+    padding:18px 28px;
+    color:#fff;
+    transition:background .4s,color .4s,padding .4s;
+    mix-blend-mode:normal;
+  }
+  .topbar.scrolled{background:rgba(246,239,227,.94);color:var(--ink);padding:12px 28px;backdrop-filter:blur(8px);box-shadow:0 1px 0 var(--line)}
+  .topbar .brand{font-weight:700;letter-spacing:.22em;font-size:14px;text-transform:uppercase}
+  .topbar .brand small{display:block;font-weight:500;letter-spacing:.3em;font-size:9px;opacity:.75;margin-top:2px}
+  .topbar nav{display:flex;gap:26px;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase}
+  .topbar nav a{text-decoration:none;opacity:.9}
+  .topbar nav a:hover{opacity:1;color:var(--rose-deep)}
+  .topbar .visit-btn{border:1px solid currentColor;border-radius:999px;padding:8px 16px;text-decoration:none;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;height:100svh;min-height:640px;overflow:hidden;background:var(--night)}
+  .hero .bg{position:absolute;inset:-6% 0;width:100%;height:112%;object-fit:cover;object-position:center 38%;
+    animation:kenburns 24s ease-in-out infinite alternate;will-change:transform}
+  @keyframes kenburns{from{transform:scale(1.02) translateY(0)}to{transform:scale(1.12) translateY(-1.5%)}}
+  .hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,8,6,.42) 0%,rgba(10,8,6,.08) 42%,rgba(10,8,6,.55) 100%)}
+  .hero .inner{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding:0 5vw 9vh;color:#fff}
+  .hero .kicker{font-size:12px;font-weight:700;letter-spacing:.34em;text-transform:uppercase;opacity:.92;margin-bottom:18px}
+  .hero h1{
+    font-family:'Fraunces',Georgia,serif;font-weight:500;
+    font-size:clamp(52px,10.5vw,148px);line-height:.94;letter-spacing:-.015em;
+    text-wrap:balance;
+  }
+  .hero h1 em{font-style:italic;font-weight:300;color:#F3D9C8}
+  .hero .sub{margin-top:22px;font-size:clamp(15px,1.6vw,20px);font-weight:500;letter-spacing:.06em;max-width:640px;line-height:1.5}
+  .hero .sub strong{color:#F3D9C8}
+  .hero .scroll-cue{position:absolute;right:5vw;bottom:9vh;z-index:2;color:#fff;font-size:11px;letter-spacing:.3em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:10px;opacity:.9}
+  .hero .scroll-cue span{writing-mode:vertical-rl}
+  .hero .scroll-cue::after{content:"";width:1px;height:56px;background:#fff;animation:drip 1.8s ease-in-out infinite}
+  @keyframes drip{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+  /* ---------- generic reveal ---------- */
+  .rv{opacity:0;transform:translateY(34px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+  .rv.in{opacity:1;transform:none}
+  .rv-d1{transition-delay:.12s}.rv-d2{transition-delay:.24s}.rv-d3{transition-delay:.36s}
+
+  .eyebrow{font-size:12px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--rose-deep)}
+  .bigline{
+    font-family:'Fraunces',Georgia,serif;font-weight:500;
+    font-size:clamp(38px,6.2vw,84px);line-height:1.02;letter-spacing:-.01em;
+    text-wrap:balance;
+  }
+  .bigline em{font-style:italic;font-weight:300}
+
+  /* ---------- café / window seat ---------- */
+  .window-seat{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:var(--night)}
+  .window-seat .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;transform:scale(1.06)}
+  .window-seat .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,8,6,.28) 0%,rgba(10,8,6,0) 40%,rgba(10,8,6,.72) 100%)}
+  .window-seat .inner{position:relative;z-index:2;padding:12vh 5vw 10vh;color:#fff;width:100%}
+  .window-seat .bigline{max-width:12ch}
+  .window-seat p{margin-top:26px;max-width:560px;font-size:clamp(15px,1.5vw,18px);line-height:1.75;color:rgba(255,255,255,.92)}
+  .window-seat p strong{color:#F3D9C8}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+  .chip{border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:8px 16px;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;backdrop-filter:blur(4px)}
+
+  /* ---------- roasters ---------- */
+  .roasters{background:var(--cream);padding:14vh 5vw}
+  .roasters .head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;margin-bottom:56px}
+  .roasters .head p{max-width:420px;font-size:16px;line-height:1.7;color:var(--ink-soft)}
+  .roast-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .roast-card{
+    background:var(--paper);border:1px solid var(--line);border-radius:20px;
+    padding:30px 26px 28px;min-height:300px;display:flex;flex-direction:column;
+    transition:transform .35s ease,box-shadow .35s ease;
+  }
+  .roast-card:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(23,19,14,.14)}
+  .roast-card .num{font-size:12px;font-weight:700;letter-spacing:.28em;color:var(--rose-deep)}
+  .roast-card h3{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:30px;margin:14px 0 6px;letter-spacing:-.01em}
+  .roast-card .origin{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);opacity:.75}
+  .roast-card .beans{margin-top:auto;padding-top:22px;border-top:1px solid var(--line)}
+  .roast-card .beans span{display:block;font-size:14.5px;line-height:1.65;color:var(--ink-soft)}
+  .roast-card .beans span b{color:var(--ink)}
+  .roast-note{margin-top:26px;font-size:14px;color:var(--ink-soft);display:flex;align-items:center;gap:10px}
+  .roast-note::before{content:"";width:34px;height:1px;background:var(--rose-deep);flex:none}
+  .roast-photo{margin-top:56px;border-radius:20px;overflow:hidden;position:relative}
+  .roast-photo img{width:100%;height:460px;object-fit:cover;object-position:center 30%}
+  .roast-photo figcaption{
+    position:absolute;left:24px;bottom:22px;color:#fff;font-size:13px;font-weight:600;
+    letter-spacing:.14em;text-transform:uppercase;background:rgba(10,8,6,.55);
+    padding:10px 16px;border-radius:999px;backdrop-filter:blur(4px);
+  }
+
+  /* ---------- menu ---------- */
+  .menu{background:var(--rose-soft);padding:14vh 5vw}
+  .menu .wrap{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1fr 1.15fr;gap:64px;align-items:start}
+  .menu .photo{border-radius:20px;overflow:hidden;position:sticky;top:110px}
+  .menu .photo img{width:100%;height:640px;object-fit:cover}
+  .menu h2{margin:16px 0 10px}
+  .menu .lede{font-size:16px;line-height:1.7;color:var(--ink-soft);max-width:480px;margin-bottom:44px}
+  .menu-list{border-top:1px solid rgba(23,19,14,.22)}
+  .menu-row{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:22px 4px;border-bottom:1px solid rgba(23,19,14,.22)}
+  .menu-row .name{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:clamp(21px,2.4vw,28px);letter-spacing:-.01em}
+  .menu-row .desc{font-size:13.5px;color:var(--ink-soft);margin-top:4px;line-height:1.55;max-width:420px}
+  .menu-row .price{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:clamp(20px,2.2vw,26px);color:var(--rose-deep);white-space:nowrap}
+  .menu-row .noprice{font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft);opacity:.55;white-space:nowrap}
+  .menu .foot{margin-top:30px;font-size:14px;line-height:1.7;color:var(--ink-soft)}
+  .menu .foot b{color:var(--ink)}
+
+  /* ---------- night café ---------- */
+  .night{position:relative;background:var(--night);color:#fff;overflow:hidden}
+  .night .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5;object-position:center 60%}
+  .night .inner{position:relative;z-index:2;padding:16vh 5vw;text-align:center}
+  .night .eyebrow{color:#F3D9C8}
+  .night h2{margin:18px auto 0;max-width:16ch}
+  .night p{margin:26px auto 0;max-width:520px;font-size:clamp(15px,1.5vw,18px);line-height:1.75;color:rgba(255,255,255,.88)}
+  .night .ig-btn{
+    display:inline-block;margin-top:36px;text-decoration:none;color:#fff;
+    border:1px solid rgba(255,255,255,.6);border-radius:999px;padding:14px 28px;
+    font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;
+    transition:background .3s,color .3s;
+  }
+  .night .ig-btn:hover{background:#fff;color:var(--night)}
+
+  /* ---------- visit ---------- */
+  .visit{background:var(--cream);padding:14vh 5vw}
+  .visit .wrap{max-width:1180px;margin:0 auto}
+  .visit .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;margin-top:56px}
+  .hours{border-top:1px solid var(--line)}
+  .hours .row{display:flex;justify-content:space-between;padding:15px 2px;border-bottom:1px solid var(--line);font-size:16px}
+  .hours .row .day{font-weight:600}
+  .hours .row.closed{color:var(--rose-deep)}
+  .hours .row.closed .day{color:var(--ink)}
+  .visit .addr{font-family:'Fraunces',Georgia,serif;font-size:clamp(24px,2.8vw,34px);line-height:1.25;font-weight:500;margin-bottom:8px}
+  .visit .addr small{display:block;font-family:'Inter',sans-serif;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:14px;font-weight:700}
+  .visit .meta{font-size:15px;line-height:1.8;color:var(--ink-soft);margin-top:18px}
+  .visit .meta b{color:var(--ink)}
+  .badges{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+  .badge{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px;font-size:13.5px;line-height:1.5;flex:1;min-width:180px}
+  .badge b{display:block;font-family:'Fraunces',Georgia,serif;font-size:22px;margin-bottom:2px}
+  .badge .stars{color:var(--rose-deep);letter-spacing:.08em}
+  .ig-line{margin-top:34px;font-size:15px;line-height:1.7;color:var(--ink-soft)}
+  .ig-line a{font-weight:700;color:var(--rose-deep);text-decoration:none;border-bottom:1px solid var(--rose-deep)}
+  .hours-note{margin-top:16px;font-size:13.5px;color:var(--ink-soft);opacity:.85}
+
+  /* ---------- footer ---------- */
+  footer{background:var(--ink);color:#fff;padding:64px 5vw 40px}
+  footer .f-top{display:flex;justify-content:space-between;align-items:flex-start;gap:32px;flex-wrap:wrap}
+  footer .f-brand{font-family:'Fraunces',Georgia,serif;font-size:clamp(30px,4vw,44px);font-weight:500;letter-spacing:-.01em}
+  footer .f-brand em{font-style:italic;font-weight:300;color:#F3D9C8}
+  footer .f-addr{font-size:14px;line-height:1.8;color:rgba(255,255,255,.75);text-align:right}
+  footer .f-addr a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.5)}
+  footer .f-bottom{margin-top:48px;padding-top:22px;border-top:1px solid rgba(255,255,255,.16);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+
+  @media (max-width:900px){
+    .roast-grid{grid-template-columns:1fr 1fr}
+    .menu .wrap{grid-template-columns:1fr;gap:40px}
+    .menu .photo{position:static}
+    .menu .photo img{height:380px}
+    .visit .grid{grid-template-columns:1fr;gap:44px}
+    .roast-photo img{height:320px}
+  }
+  @media (max-width:600px){
+    .topbar{padding:14px 18px}
+    .topbar nav{display:none}
+    .hero .inner{padding-bottom:11vh}
+    .hero .scroll-cue{display:none}
+    .roast-grid{grid-template-columns:1fr}
+    .roast-card{min-height:0}
+    .window-seat .inner{padding:10vh 6vw 9vh}
+    .roasters,.menu,.visit{padding:11vh 6vw}
+    .night .inner{padding:13vh 6vw}
+    footer .f-addr{text-align:left}
+    .menu-row .desc{max-width:240px}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar" id="topbar">
+  <div class="brand">Lodestar<small>Lower Clapton · London</small></div>
+  <nav>
+    <a href="#cafe">The Café</a>
+    <a href="#roasters">Roasters</a>
+    <a href="#menu">Menu</a>
+    <a href="#night">Night Café</a>
+  </nav>
+  <a class="visit-btn" href="#visit">Visit Us</a>
+</header>
+
+<!-- 1 · HERO — city view -->
+<section class="hero">
+  <img class="bg" src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?q=80&w=2400&auto=format&fit=crop" alt="London at dawn — the River Thames, Tower Bridge and the city skyline">
+  <div class="shade"></div>
+  <div class="inner">
+    <div class="kicker rv">Specialty Coffee · Lower Clapton · London</div>
+    <h1 class="rv rv-d1">Good morning,<br><em>Lodestar.</em></h1>
+    <p class="sub rv rv-d2">London never slows down. <strong>So we do.</strong> One cup at a time, brewed the slow way — in the middle of the city that never stops.</p>
+  </div>
+  <div class="scroll-cue"><span>Scroll</span></div>
+</section>
+
+<!-- 2 · THE CAFÉ -->
+<section class="window-seat" id="cafe">
+  <img class="bg" src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?q=80&w=2000&auto=format&fit=crop" alt="A quiet table by the window, plants and coffee in the morning light">
+  <div class="shade"></div>
+  <div class="inner">
+    <div class="eyebrow rv" style="color:#F3D9C8">The Café</div>
+    <h2 class="bigline rv rv-d1" style="margin-top:16px">Take the window seat. Stay as long as the light does.</h2>
+    <p class="rv rv-d2">Lodestar is a small, owner-run coffee shop on Clarence Road in Lower Clapton — run by <strong>Bugra &amp; Gizem</strong>, five years in. Japanese-minimal, bright and plant-filled. No rush, no noise — just good coffee and a seat by the glass.</p>
+    <div class="chips rv rv-d3">
+      <span class="chip">Owner-run</span>
+      <span class="chip">Rotating roasters</span>
+      <span class="chip">Japanese-minimal</span>
+      <span class="chip">Bright &amp; plant-filled</span>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · ROTATING ROASTERS -->
+<section class="roasters" id="roasters">
+  <div class="head">
+    <div>
+      <div class="eyebrow rv">This Week's Roasters</div>
+      <h2 class="bigline rv rv-d1" style="margin-top:14px">Never the same<br><em>coffee twice.</em></h2>
+    </div>
+    <p class="rv rv-d2">We brew what we love — rotating the world's finest roasteries through the bar. The line-up changes, the standard doesn't.</p>
+  </div>
+
+  <div class="roast-grid">
+    <article class="roast-card rv">
+      <div class="num">01</div>
+      <h3>DAK</h3>
+      <div class="origin">Amsterdam</div>
+      <div class="beans">
+        <span><b>“Lady”</b> — Colombia</span>
+        <span><b>Poppy Soda</b> — Colombia</span>
+      </div>
+    </article>
+    <article class="roast-card rv rv-d1">
+      <div class="num">02</div>
+      <h3>People Possession</h3>
+      <div class="origin">Paris</div>
+      <div class="beans">
+        <span><b>Paris</b> — house blend</span>
+        <span><b>Costa Rica</b> — single origin</span>
+      </div>
+    </article>
+    <article class="roast-card rv rv-d2">
+      <div class="num">03</div>
+      <h3>Catalyst</h3>
+      <div class="origin">Guest roaster</div>
+      <div class="beans">
+        <span><b>“Potion Magique”</b></span>
+        <span>Ethiopia &amp; Uganda</span>
+      </div>
+    </article>
+    <article class="roast-card rv rv-d3">
+      <div class="num">04</div>
+      <h3>Tanat</h3>
+      <div class="origin">Guest roaster</div>
+      <div class="beans">
+        <span><b>Gesha</b> — single origin</span>
+        <span>Rare, floral, worth the wait</span>
+      </div>
+    </article>
+  </div>
+
+  <p class="roast-note rv">The roasters rotate — ask at the bar what's on today.</p>
+
+  <figure class="roast-photo rv">
+    <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?q=80&w=2000&auto=format&fit=crop" alt="Slow pour-over brewing — water spiralling through a Chemex">
+    <figcaption>This is the part we don't rush</figcaption>
+  </figure>
+</section>
+
+<!-- 4 · MENU -->
+<section class="menu" id="menu">
+  <div class="wrap">
+    <div class="photo rv">
+      <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?q=80&w=1600&auto=format&fit=crop" alt="Milk being poured into a flat white — latte art forming">
+    </div>
+    <div>
+      <div class="eyebrow rv">The Menu</div>
+      <h2 class="bigline rv rv-d1">Slow coffee,<br><em>simple menu.</em></h2>
+      <p class="lede rv rv-d2">Espresso drinks on the machine, filter by hand, cold brew when the sun's out — and something sweet from the pastry case.</p>
+
+      <div class="menu-list rv rv-d2">
+        <div class="menu-row">
+          <div>
+            <div class="name">Espresso</div>
+            <div class="desc">Short, bright, the base of everything we pour.</div>
+          </div>
+          <div class="noprice">At the bar</div>
+        </div>
+        <div class="menu-row">
+          <div>
+            <div class="name">Flat White</div>
+            <div class="desc">Silky steamed milk over a double shot.</div>
+          </div>
+          <div class="noprice">At the bar</div>
+        </div>
+        <div class="menu-row">
+          <div>
+            <div class="name">Cortado</div>
+            <div class="desc">Equal parts espresso and warm milk. Small, strong, balanced.</div>
+          </div>
+          <div class="noprice">At the bar</div>
+        </div>
+        <div class="menu-row">
+          <div>
+            <div class="name">Batch Brew</div>
+            <div class="desc">The day's rotating coffee, brewed in the batch — ask what's on.</div>
+          </div>
+          <div class="noprice">At the bar</div>
+        </div>
+        <div class="menu-row">
+          <div>
+            <div class="name">Hand Brew</div>
+            <div class="desc">Poured slowly by hand — your pick of the week's roasters.</div>
+          </div>
+          <div class="price">£8</div>
+        </div>
+        <div class="menu-row">
+          <div>
+            <div class="name">Cold Brew</div>
+            <div class="desc">Colombia — Nestor Lasso &amp; Jairo Arcila. Passion fruit, peach, milk chocolate.</div>
+          </div>
+          <div class="price">£4 – £4.50</div>
+        </div>
+        <div class="menu-row">
+          <div>
+            <div class="name">Almond Croissant</div>
+            <div class="desc">From the pastry case, while they last.</div>
+          </div>
+          <div class="noprice">At the bar</div>
+        </div>
+      </div>
+
+      <p class="foot rv">Prices change with the beans — the two above are today's. Everything else, <b>ask at the bar</b>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · NIGHT CAFÉ -->
+<section class="night" id="night">
+  <img class="bg" src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?q=80&w=2000&auto=format&fit=crop" alt="The café after dark — warm lights, wooden tables, coffee on the bar">
+  <div class="inner">
+    <div class="eyebrow rv">Night Café</div>
+    <h2 class="bigline rv rv-d1">Sometimes, we<br><em>stay up late.</em></h2>
+    <p class="rv rv-d2">Every so often Lodestar turns into a Night Café — evenings, different light, same coffee. Dates are announced on Instagram, never anywhere else.</p>
+    <a class="ig-btn rv rv-d3" href="https://www.instagram.com/lodestarcoffee" target="_blank" rel="noopener">@lodestarcoffee — follow for dates</a>
+  </div>
+</section>
+
+<!-- 6 · VISIT -->
+<section class="visit" id="visit">
+  <div class="wrap">
+    <div class="eyebrow rv">Visit</div>
+    <h2 class="bigline rv rv-d1" style="margin-top:14px">Come find us<br><em>in Clapton.</em></h2>
+
+    <div class="grid">
+      <div class="rv rv-d1">
+        <div class="addr">
+          <small>Find us here</small>
+          163 Clarence Road<br>
+          Lower Clapton, London E5 8EE
+        </div>
+        <p class="meta">About a ten-minute walk from <b>Hackney Downs</b> and <b>Clapton</b> stations. Look for the bright, plant-filled window on Clarence Road.</p>
+        <div class="badges">
+          <div class="badge"><b><span class="stars">★★★★★</span> 4.9</b>Google rating</div>
+          <div class="badge"><b>Top 10 UK</b>European Coffee Trip, 2025</div>
+        </div>
+        <p class="ig-line">No website. Everything lives on Instagram: <a href="https://www.instagram.com/lodestarcoffee" target="_blank" rel="noopener">@lodestarcoffee</a></p>
+      </div>
+
+      <div class="rv rv-d2">
+        <div class="hours">
+          <div class="row"><span class="day">Monday</span><span>8am – 4pm</span></div>
+          <div class="row"><span class="day">Tuesday</span><span>8am – 4pm</span></div>
+          <div class="row"><span class="day">Wednesday</span><span>8am – 1pm</span></div>
+          <div class="row closed"><span class="day">Thursday</span><span>Closed</span></div>
+          <div class="row"><span class="day">Friday</span><span>8am – 4pm</span></div>
+          <div class="row"><span class="day">Saturday</span><span>8:30am – 3:30pm</span></div>
+          <div class="row closed"><span class="day">Sunday</span><span>Closed</span></div>
+        </div>
+        <p class="hours-note">Opening days and hours live on Instagram — check @lodestarcoffee before you come.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="f-top">
+    <div class="f-brand">Lodestar <em>Coffee</em></div>
+    <div class="f-addr">
+      163 Clarence Road, Lower Clapton<br>
+      London E5 8EE<br>
+      <a href="https://www.instagram.com/lodestarcoffee" target="_blank" rel="noopener">@lodestarcoffee</a>
+    </div>
+  </div>
+  <div class="f-bottom">
+    <span>Brewing what we love</span>
+    <span>Lower Clapton · London</span>
+  </div>
+</footer>
+
+<script>
+  // Top bar turns solid after scrolling past the hero
+  var bar = document.getElementById('topbar');
+  function onScroll(){
+    bar.classList.toggle('scrolled', window.scrollY > window.innerHeight * 0.55);
+    // gentle hero parallax drift
+    var heroBg = document.querySelector('.hero .bg');
+    if (heroBg && window.scrollY < window.innerHeight) {
+      heroBg.style.transform = 'translateY(' + (window.scrollY * 0.18) + 'px)';
+    }
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  // Scroll reveals
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, {threshold: 0.12});
+  document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+</script>
+</body>
+</html>
