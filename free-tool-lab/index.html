@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FreeToolLab — Convert. Calculate. Create. Free tools, no signup.</title>
+<meta name="description" content="FreeToolLab — free online utility tools. Convert, calculate and create right in your browser. No signup, no uploads, 100% private.">
+<style>
+:root{
+  --ink:#0B1220; --ink2:#101A2E; --paper:#F4F1E8; --paper2:#EDE9DC;
+  --lime:#C9F73A; --lime-d:#A8D61F; --cyan:#5EEAD4; --blue:#3B82F6;
+  --txt:#0B1220; --mut:#4A5568; --line:rgba(11,18,32,.14);
+  --card:#FFFFFF;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--txt);background:var(--paper);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+::selection{background:var(--lime);color:var(--ink)}
+
+/* ---------- scroll progress ---------- */
+#progress{position:fixed;top:0;left:0;height:4px;width:100%;background:linear-gradient(90deg,var(--lime),var(--cyan));transform-origin:0 50%;transform:scaleX(0);z-index:200}
+
+/* ---------- nav ---------- */
+nav{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:16px 5vw;background:rgba(244,241,232,.92);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px;letter-spacing:-.5px}
+.logo .mark{width:38px;height:38px;border-radius:11px;background:var(--ink);color:var(--lime);display:grid;place-items:center;font-size:20px;transform:rotate(-6deg);box-shadow:4px 4px 0 var(--lime)}
+.navlinks{display:flex;gap:28px;font-weight:600;font-size:14px;color:var(--mut)}
+.navlinks a:hover{color:var(--ink)}
+.navcta{background:var(--ink);color:#fff;padding:11px 20px;border-radius:999px;font-weight:700;font-size:14px;box-shadow:4px 4px 0 var(--lime);transition:transform .25s}
+.navcta:hover{transform:translate(-2px,-2px)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;background:radial-gradient(1100px 600px at 85% -10%,#1B2B4A 0%,transparent 60%),radial-gradient(800px 500px at -10% 110%,#14263F 0%,transparent 55%),var(--ink);color:#F4F1E8;overflow:hidden;padding:74px 5vw 0}
+.hero-grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:56px 56px;animation:kenburns 16s ease-in-out infinite alternate;pointer-events:none}
+@keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.15)}}
+.hero-inner{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;max-width:1280px;margin:0 auto;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(201,247,58,.14);border:1px solid rgba(201,247,58,.45);color:var(--lime);font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;padding:8px 14px;border-radius:999px}
+.hero h1{font-size:clamp(52px,7.2vw,104px);line-height:.94;letter-spacing:-3px;font-weight:900;margin:22px 0 20px}
+.hero h1 .l1,.hero h1 .l2,.hero h1 .l3{display:block;overflow:hidden}
+.hero h1 .l1 span,.hero h1 .l2 span,.hero h1 .l3 span{display:inline-block;animation:rise .7s cubic-bezier(.2,.8,.2,1) both}
+.hero h1 .l2 span{animation-delay:.12s}
+.hero h1 .l3 span{animation-delay:.24s;color:var(--lime)}
+@keyframes rise{from{transform:translateY(110%)}to{transform:translateY(0)}}
+.hero p.sub{font-size:19px;line-height:1.55;color:#C7D0DE;max-width:520px;animation:fadeUp .7s .3s both}
+@keyframes fadeUp{from{transform:translateY(24px)}to{transform:translateY(0)}}
+.hero-actions{display:flex;gap:14px;margin:30px 0 8px;flex-wrap:wrap;animation:fadeUp .7s .35s both}
+.btn{display:inline-block;padding:16px 28px;border-radius:999px;font-weight:800;font-size:16px;transition:transform .25s,box-shadow .25s}
+.btn-lime{background:var(--lime);color:var(--ink);box-shadow:6px 6px 0 rgba(201,247,58,.35)}
+.btn-lime:hover{transform:translate(-2px,-2px)}
+.btn-ghost{border:1px solid rgba(255,255,255,.35);color:#F4F1E8}
+.btn-ghost:hover{border-color:var(--lime);color:var(--lime)}
+.hero-note{font-size:13px;color:#8FA0B5;margin-top:14px;animation:fadeUp .7s .35s both}
+.hero-note b{color:var(--lime)}
+
+/* hero converter card — tilted glass, bobbing */
+.toolcard-wrap{position:relative;perspective:1200px;animation:fadeUp .8s .2s both}
+.toolcard{position:relative;background:linear-gradient(160deg,#FFFFFF 0%,#EAF6D8 100%);color:var(--ink);border-radius:26px;padding:26px 26px 34px;transform:rotate(2.5deg);box-shadow:0 30px 60px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.25);animation:bob 5s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:rotate(2.5deg) translateY(0)}50%{transform:rotate(2.5deg) translateY(-10px)}}
+.toolcard .tc-tag{position:absolute;top:-14px;left:22px;background:var(--lime);color:var(--ink);font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:7px 12px;border-radius:999px;box-shadow:3px 3px 0 var(--ink)}
+.toolcard h3{font-size:21px;letter-spacing:-.5px;margin:6px 0 4px}
+.toolcard p{font-size:14px;color:var(--mut)}
+.tabs{display:flex;gap:8px;margin:16px 0 14px}
+.tabs button{border:1px solid var(--line);background:#fff;padding:9px 14px;border-radius:999px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit}
+.tabs button.on{background:var(--ink);color:var(--lime);border-color:var(--ink)}
+.conv{display:flex;gap:10px;align-items:stretch}
+.conv .field{flex:1;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:10px 14px}
+.conv .field label{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.conv .field input{width:100%;border:0;outline:0;font-size:26px;font-weight:800;font-family:inherit;color:var(--ink);background:transparent}
+.conv .field .out{font-size:26px;font-weight:800;color:var(--ink);white-space:nowrap}
+.swap{width:48px;border-radius:14px;border:2px solid var(--ink);background:var(--lime);font-size:20px;cursor:pointer;font-weight:900;flex:none;transition:transform .3s}
+.swap:hover{transform:rotate(180deg)}
+.conv-result{margin-top:12px;background:var(--ink);color:#fff;border-radius:14px;padding:13px 16px;font-size:15px;display:flex;justify-content:space-between;gap:10px}
+.conv-result b{color:var(--lime)}
+.tc-foot{margin-top:14px;font-size:12.5px;color:var(--mut);display:flex;justify-content:space-between}
+.tc-foot b{color:var(--ink)}
+.float-chip{position:absolute;background:#fff;color:var(--ink);border-radius:14px;padding:10px 14px;font-weight:800;font-size:13px;box-shadow:0 14px 30px rgba(0,0,0,.35);z-index:2}
+.float-chip small{display:block;font-weight:600;color:var(--mut);font-size:11px}
+.chip-a{top:-18px;right:-8px;transform:rotate(5deg);animation:floaty 4.5s ease-in-out infinite}
+.chip-b{bottom:-26px;left:-14px;transform:rotate(-4deg);animation:floaty 5.5s .6s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(5deg)}50%{transform:translateY(-8px) rotate(5deg)}}
+.chip-b{animation-name:floatyB}
+@keyframes floatyB{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-8px) rotate(-4deg)}}
+
+/* hero stats */
+.stats{position:relative;max-width:1280px;margin:56px auto 0;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(255,255,255,.16)}
+.stat{padding:26px 20px 34px;border-left:1px solid rgba(255,255,255,.12)}
+.stat:first-child{border-left:0}
+.stat .num{font-size:44px;font-weight:900;letter-spacing:-2px;color:var(--lime)}
+.stat .num small{font-size:22px}
+.stat .lbl{font-size:13.5px;color:#C7D0DE;margin-top:4px;line-height:1.4}
+
+/* ---------- marquee film strip ---------- */
+.strip-wrap{overflow:hidden;padding:8px 0;background:var(--paper)}
+.strip{background:var(--lime);overflow:hidden;padding:13px 0;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:rotate(-1deg);width:102%;margin-left:-1%}
+.strip-track{display:flex;gap:0;width:max-content;animation:marquee 26s linear infinite;white-space:nowrap}
+.strip-track span{font-weight:900;font-size:15px;letter-spacing:.06em;text-transform:uppercase;padding:0 18px;color:var(--ink)}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ---------- sections ---------- */
+section{padding:84px 5vw}
+.wrap{max-width:1280px;margin:0 auto}
+.kicker{font-size:13px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#5B6B3A}
+.kicker::before{content:"— "}
+h2{font-size:clamp(34px,4.4vw,58px);line-height:1.02;letter-spacing:-2px;font-weight:900;margin:12px 0 14px}
+.lede{font-size:18px;line-height:1.6;color:var(--mut);max-width:640px}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+
+/* search */
+.searchbar{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:6px 8px 6px 20px;box-shadow:6px 6px 0 var(--ink);max-width:560px;margin:0 0 34px}
+.searchbar input{flex:1;border:0;outline:0;font-size:16px;font-family:inherit;background:transparent;padding:10px 0}
+.searchbar .go{background:var(--lime);border:0;border-radius:999px;padding:11px 20px;font-weight:800;font-size:14px;cursor:pointer;font-family:inherit}
+.searchbar .go:hover{background:var(--lime-d)}
+
+/* tool directory */
+.cat{margin-bottom:44px}
+.cat-head{display:flex;align-items:baseline;gap:14px;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:20px}
+.cat-head h3{font-size:24px;letter-spacing:-.5px}
+.cat-head span{font-size:13px;font-weight:700;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tool{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:22px;position:relative;transition:transform .3s,box-shadow .3s;box-shadow:0 2px 0 rgba(11,18,32,.06)}
+.tool:hover{transform:translateY(-6px) rotate(-.5deg);box-shadow:8px 10px 0 rgba(11,18,32,.12)}
+.tool .ic{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;font-size:24px;margin-bottom:14px}
+.tool h4{font-size:18px;letter-spacing:-.3px;margin-bottom:6px}
+.tool p{font-size:14px;line-height:1.55;color:var(--mut)}
+.tool .tagline{margin-top:12px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#5B6B3A}
+.tool .free{position:absolute;top:16px;right:16px;background:var(--lime);font-size:11px;font-weight:800;padding:5px 9px;border-radius:999px;letter-spacing:.05em}
+.ic-lime{background:#EAF7C3}.ic-cyan{background:#D2F5EC}.ic-blue{background:#DCE8FD}.ic-amber{background:#FDEBCB}.ic-pink{background:#FBDCE8}
+.empty{display:none;padding:30px;text-align:center;color:var(--mut);font-weight:600}
+
+/* ---------- parallax interlude ---------- */
+.interlude{background:var(--ink);color:#F4F1E8;position:relative;overflow:hidden;padding:110px 5vw}
+.interlude .plx{position:absolute;font-size:clamp(120px,22vw,300px);font-weight:900;letter-spacing:-8px;color:rgba(255,255,255,.05);white-space:nowrap;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+.interlude .wrap{position:relative;text-align:center}
+.interlude h2{color:#fff}
+.interlude h2 em{color:var(--lime);font-style:normal}
+.interlude p{color:#C7D0DE;font-size:18px;max-width:620px;margin:0 auto;line-height:1.6}
+.privacy-flow{display:flex;justify-content:center;align-items:stretch;gap:0;margin-top:48px;flex-wrap:wrap}
+.pf-step{background:#16223A;border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:22px;width:230px;text-align:left;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.pf-step .n{font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--lime);text-transform:uppercase}
+.pf-step h4{font-size:17px;margin:8px 0 6px;color:#fff}
+.pf-step p{font-size:13.5px;line-height:1.55;color:#AEB9CB}
+.pf-arrow{align-self:center;font-size:28px;color:var(--lime);padding:0 12px;font-weight:900}
+.pf-step.lock{border-color:rgba(201,247,58,.6);background:#1A2E1E}
+.pf-badges{display:flex;justify-content:center;gap:12px;margin-top:36px;flex-wrap:wrap}
+.pf-badges span{border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:9px 16px;font-size:13px;font-weight:700;color:#D5DDE8}
+.pf-badges span b{color:var(--lime)}
+
+/* ---------- guides ---------- */
+.guides{background:var(--paper2)}
+.guide-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.guide{background:#fff;border-radius:20px;overflow:hidden;border:1.5px solid var(--line);transition:transform .3s,box-shadow .3s}
+.guide:hover{transform:translateY(-6px);box-shadow:8px 10px 0 rgba(11,18,32,.12)}
+.guide .g-top{height:120px;display:flex;align-items:flex-end;padding:18px;font-size:44px}
+.g-top.g1{background:linear-gradient(135deg,#C9F73A,#7BC96F)}
+.g-top.g2{background:linear-gradient(135deg,#5EEAD4,#3B82F6)}
+.g-top.g3{background:linear-gradient(135deg,#FDE68A,#F59E0B)}
+.guide .g-body{padding:20px 22px 24px}
+.guide .g-cat{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#5B6B3A}
+.guide h4{font-size:20px;line-height:1.25;letter-spacing:-.3px;margin:8px 0}
+.guide p{font-size:14px;line-height:1.6;color:var(--mut)}
+.guide .read{margin-top:14px;font-weight:800;font-size:14px;color:var(--ink)}
+.guide .read:hover{color:#5B6B3A}
+
+/* ---------- about + form ---------- */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.about-grid .big-quote{font-size:clamp(24px,2.6vw,32px);line-height:1.35;font-weight:800;letter-spacing:-.5px;margin:18px 0}
+.about-grid .big-quote em{color:#5B6B3A;font-style:normal}
+.about-grid p{color:var(--mut);line-height:1.7;font-size:16px;margin-bottom:14px}
+.values{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.value{border:1.5px solid var(--line);border-radius:16px;padding:18px;background:#fff}
+.value b{display:block;font-size:15px;margin-bottom:4px}
+.value span{font-size:13.5px;color:var(--mut);line-height:1.5}
+.form-card{background:var(--ink);color:#F4F1E8;border-radius:26px;padding:32px;transform:rotate(1.2deg);box-shadow:0 30px 60px rgba(11,18,32,.28)}
+.form-card h3{font-size:26px;letter-spacing:-.5px}
+.form-card h3 span{color:var(--lime)}
+.form-card p{color:#AEB9CB;font-size:14.5px;line-height:1.6;margin:8px 0 20px}
+.form-card label{display:block;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#8FA0B5;margin:14px 0 6px}
+.form-card input,.form-card textarea{width:100%;border:1.5px solid rgba(255,255,255,.25);background:#16223A;color:#fff;border-radius:12px;padding:13px 15px;font-size:15px;font-family:inherit;outline:0}
+.form-card input:focus,.form-card textarea:focus{border-color:var(--lime)}
+.form-card textarea{min-height:110px;resize:vertical}
+.form-card button{width:100%;margin-top:20px;background:var(--lime);color:var(--ink);border:0;border-radius:999px;padding:16px;font-weight:900;font-size:16px;cursor:pointer;font-family:inherit;transition:transform .25s}
+.form-card button:hover{transform:translateY(-2px)}
+.form-ok{display:none;margin-top:16px;background:rgba(201,247,58,.15);border:1px solid var(--lime);color:var(--lime);border-radius:12px;padding:13px 15px;font-size:14px;font-weight:700}
+.form-note{font-size:12px;color:#8FA0B5;margin-top:12px;text-align:center}
+
+/* ---------- footer ---------- */
+footer{background:var(--ink);color:#8FA0B5;padding:44px 5vw 34px}
+.foot{max-width:1280px;margin:0 auto;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+.foot .logo{color:#F4F1E8}
+.foot p{font-size:13px;line-height:1.6;max-width:420px}
+.foot-links{display:flex;gap:22px;font-size:14px;font-weight:600;color:#C7D0DE}
+.foot-links a:hover{color:var(--lime)}
+
+/* ---------- scroll reveals (transform only, always visible) ---------- */
+.rv{transform:translateY(56px);transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.play{transform:translateY(0)}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}.rv.d4{transition-delay:.32s}.rv.d5{transition-delay:.4s}
+
+/* ---------- responsive ---------- */
+@media(max-width:900px){
+  .hero-inner{grid-template-columns:1fr;gap:60px}
+  .grid,.guide-grid{grid-template-columns:1fr 1fr}
+  .about-grid{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  .stat:nth-child(3){border-left:0}
+  .navlinks{display:none}
+  .pf-arrow{transform:rotate(90deg);padding:8px 0}
+  .privacy-flow{flex-direction:column;align-items:center}
+}
+@media(max-width:560px){
+  .grid,.guide-grid{grid-template-columns:1fr}
+  .hero{padding-top:52px}
+  .hero h1{font-size:56px;letter-spacing:-2px}
+  .conv{flex-direction:column}
+  .swap{align-self:center;transform:rotate(90deg)}
+  .swap:hover{transform:rotate(270deg)}
+  .chip-a{right:0}
+  .chip-b{left:0}
+  section{padding:64px 5vw}
+  .stat .num{font-size:30px;white-space:nowrap}
+  .navcta{padding:9px 14px;font-size:13px}
+  .logo{font-size:17px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<nav>
+  <a class="logo" href="#"><span class="mark">◈</span> FreeToolLab<span class="mono" style="font-size:11px;color:#5B6B3A;font-weight:700">.com</span></a>
+  <div class="navlinks">
+    <a href="#tools">Tools</a><a href="#privacy">Privacy</a><a href="#guides">Guides</a><a href="#about">About</a>
+  </div>
+  <a class="navcta" href="#tools">Browse all tools →</a>
+</nav>
+
+<header class="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-inner">
+    <div>
+      <span class="eyebrow">● Free forever · No signup · No uploads</span>
+      <h1>
+        <span class="l1"><span>Convert.</span></span>
+        <span class="l2"><span>Calculate.</span></span>
+        <span class="l3"><span>Create.</span></span>
+      </h1>
+      <p class="sub">Smart utility tools for everything — tax, conversions, timers, thumbnails and more. Every tool runs right here in your browser. Nothing to install, nothing to upload, nothing to pay.</p>
+      <div class="hero-actions">
+        <a class="btn btn-lime" href="#tools">Browse all tools →</a>
+        <a class="btn btn-ghost" href="#privacy">Why it's private</a>
+      </div>
+      <p class="hero-note"><b>Try it right now</b> — the live converter on this page works. Type a number.</p>
+    </div>
+
+    <div class="toolcard-wrap">
+      <div class="float-chip chip-a">⚡ Instant<small>no waiting, no server</small></div>
+      <div class="float-chip chip-b">🔒 $0 forever<small>free, no signup</small></div>
+      <div class="toolcard">
+        <span class="tc-tag">✦ Try it live</span>
+        <h3>Weight Converter</h3>
+        <p>Kilograms to pounds — converted as you type.</p>
+        <div class="tabs" role="tablist">
+          <button class="on" data-mode="weight">Weight</button>
+          <button data-mode="length">Length</button>
+          <button data-mode="temp">Temperature</button>
+        </div>
+        <div class="conv">
+          <div class="field"><label id="lblA">Kilograms</label><input id="inA" type="number" inputmode="decimal" value="70" min="0"></div>
+          <button class="swap" id="swapBtn" aria-label="Swap units">⇄</button>
+          <div class="field"><label id="lblB">Pounds</label><div class="out" id="outB">154.32 lb</div></div>
+        </div>
+        <div class="conv-result"><span id="resText"><b>70 kg</b> = 154.32 lb</span><span class="mono" id="resRate">1 kg = 2.20462 lb</span></div>
+        <div class="tc-foot"><span><b>100% private</b> — runs in your browser</span><span>FreeToolLab</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat rv"><div class="num">$<span data-count="0">0</span></div><div class="lbl">Forever free — every tool, no paywall, no trial clock.</div></div>
+    <div class="stat rv d1"><div class="num"><span data-count="0">0</span> signups</div><div class="lbl">No account, no email, no password. Just open and use it.</div></div>
+    <div class="stat rv d2"><div class="num"><span data-count="100">100</span><small>%</small></div><div class="lbl">Private by design — your files never leave your device.</div></div>
+    <div class="stat rv d3"><div class="num"><span data-count="13">13</span></div><div class="lbl">Real tools live today — converters, calculators, timers &amp; more.</div></div>
+  </div>
+</header>
+
+<div class="strip-wrap"><div class="strip" aria-hidden="true">
+  <div class="strip-track" id="stripTrack">
+    <span>Tax Calculator ✦ Length Converter ✦ Weight Converter ✦ Temperature Converter ✦ Percentage Calculator ✦ Inflation Calculator ✦ Moon Phase ✦ True Age ✦ Zodiac ✦ Stopwatch ✦ Pomodoro Timer ✦ Thumbnail Downloader ✦ Etsy CSV Converter ✦</span>
+    <span>Tax Calculator ✦ Length Converter ✦ Weight Converter ✦ Temperature Converter ✦ Percentage Calculator ✦ Inflation Calculator ✦ Moon Phase ✦ True Age ✦ Zodiac ✦ Stopwatch ✦ Pomodoro Timer ✦ Thumbnail Downloader ✦ Etsy CSV Converter ✦</span>
+  </div>
+</div></div>
+
+<section id="tools">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="rv">
+        <div class="kicker">The Tool Lab</div>
+        <h2>Every tool you need.<br>Nothing you don't.</h2>
+        <p class="lede">Pick a tool and it just works — fast, free, and right in your browser. No downloads, no accounts, no clutter.</p>
+      </div>
+    </div>
+    <div class="searchbar rv">
+      <span aria-hidden="true">🔍</span>
+      <input id="toolSearch" type="text" placeholder="Search tools — try “tax”, “moon” or “timer”…" aria-label="Search tools">
+      <button class="go" id="searchGo">Search</button>
+    </div>
+
+    <div class="cat rv">
+      <div class="cat-head"><h3>Converters</h3><span>3 tools · instant, in-browser</span></div>
+      <div class="grid">
+        <article class="tool" data-name="length converter meters feet inches"><span class="free">Free</span><div class="ic ic-cyan">📏</div><h4>Length Converter</h4><p>Metres, feet, inches, kilometres and miles — convert any length in a tap, with clean, exact results.</p><div class="tagline">Convert →</div></article>
+        <article class="tool" data-name="weight converter kilograms pounds kg lb"><span class="free">Free</span><div class="ic ic-lime">⚖️</div><h4>Weight Converter</h4><p>Kilograms, pounds, grams and ounces. The same live converter from the hero — try it above, it works.</p><div class="tagline">Convert →</div></article>
+        <article class="tool" data-name="temperature converter celsius fahrenheit kelvin"><span class="free">Free</span><div class="ic ic-blue">🌡️</div><h4>Temperature Converter</h4><p>Celsius, Fahrenheit and Kelvin — one input, all three scales answered instantly.</p><div class="tagline">Convert →</div></article>
+      </div>
+    </div>
+
+    <div class="cat rv">
+      <div class="cat-head"><h3>Calculators</h3><span>3 tools · answers, not spreadsheets</span></div>
+      <div class="grid">
+        <article class="tool" data-name="tax calculator income tax"><span class="free">Free</span><div class="ic ic-amber">🧾</div><h4>Tax Calculator</h4><p>Work out what you owe and what you keep — clear tax estimates without the accountant's invoice.</p><div class="tagline">Calculate →</div></article>
+        <article class="tool" data-name="percentage calculator percent advanced"><span class="free">Free</span><div class="ic ic-pink">%</div><h4>Advanced Percentage Calculator</h4><p>Discounts, markups, percentage change and reverse percentages — every percent question, answered.</p><div class="tagline">Calculate →</div></article>
+        <article class="tool" data-name="inflation calculator purchasing power"><span class="free">Free</span><div class="ic ic-cyan">📈</div><h4>Inflation Calculator</h4><p>See what your money was really worth — compare purchasing power across the years.</p><div class="tagline">Calculate →</div></article>
+      </div>
+    </div>
+
+    <div class="cat rv">
+      <div class="cat-head"><h3>Time &amp; Date</h3><span>2 tools · your clock, your rules</span></div>
+      <div class="grid">
+        <article class="tool" data-name="stopwatch advanced timer laps"><span class="free">Free</span><div class="ic ic-blue">⏱️</div><h4>Advanced Stopwatch</h4><p>Laps, splits and precision timing — a stopwatch that keeps up with workouts, races and rehearsals.</p><div class="tagline">Start timing →</div></article>
+        <article class="tool" data-name="countdown timer pomodoro focus"><span class="free">Free</span><div class="ic ic-lime">🍅</div><h4>Countdown Timer — Pomodoro</h4><p>Focus sessions and breaks on a Pomodoro rhythm. Set it, work, and let the timer keep you honest.</p><div class="tagline">Start focusing →</div></article>
+      </div>
+    </div>
+
+    <div class="cat rv">
+      <div class="cat-head"><h3>Files &amp; Image</h3><span>2 tools · your files stay yours</span></div>
+      <div class="grid">
+        <article class="tool" data-name="youtube thumbnail downloader image"><span class="free">Free</span><div class="ic ic-amber">🖼️</div><h4>YouTube Thumbnail Downloader</h4><p>Grab any YouTube video's thumbnail in full quality — paste a link, download the image. That's it.</p><div class="tagline">Download →</div></article>
+        <article class="tool" data-name="etsy reviews json csv converter seller"><span class="free">Free</span><div class="ic ic-pink">📄</div><h4>Etsy Reviews JSON → CSV Converter</h4><p>Turn Etsy review exports into a clean spreadsheet — built for sellers who want their data usable.</p><div class="tagline">Convert file →</div></article>
+      </div>
+    </div>
+
+    <div class="cat rv">
+      <div class="cat-head"><h3>Everyday</h3><span>3 tools · small joys, daily answers</span></div>
+      <div class="grid">
+        <article class="tool" data-name="moon phase calculator lunar"><span class="free">Free</span><div class="ic ic-blue">🌙</div><h4>Moon Phase Calculator</h4><p>What phase is the moon in tonight? Find out for any date — new, full, and everything between.</p><div class="tagline">Look up →</div></article>
+        <article class="tool" data-name="true age calculator birthday exact"><span class="free">Free</span><div class="ic ic-cyan">🎂</div><h4>True Age Calculator</h4><p>Your exact age in years, months and days — down to the day you were born. More precise than a birthday.</p><div class="tagline">Calculate →</div></article>
+        <article class="tool" data-name="zodiac calculator star sign astrology"><span class="free">Free</span><div class="ic ic-lime">✦</div><h4>Zodiac Calculator</h4><p>Find your star sign from your birth date — and see what the stars say about it.</p><div class="tagline">Find yours →</div></article>
+      </div>
+    </div>
+
+    <p class="empty" id="noResults">No tools match that search — try “tax”, “moon” or “timer”.</p>
+  </div>
+</section>
+
+<section class="interlude" id="privacy">
+  <div class="plx" id="plxWord">PRIVATE · PRIVATE · PRIVATE</div>
+  <div class="wrap">
+    <div class="kicker" style="color:var(--lime)">Private by design</div>
+    <h2 class="rv">Your file never leaves<br>your <em>browser.</em></h2>
+    <p class="rv d1">Most “free” tools upload your file to a server first. FreeToolLab doesn't. Everything runs on your own device — so there's nothing to leak, nothing to sell, and nothing to wait for.</p>
+    <div class="privacy-flow">
+      <div class="pf-step rv"><div class="n">Step 01</div><h4>You open a tool</h4><p>Pick any tool. It loads in your browser — no account, no email, no install.</p></div>
+      <div class="pf-arrow rv d1">→</div>
+      <div class="pf-step rv d1"><div class="n">Step 02</div><h4>It runs on your device</h4><p>The calculation happens locally, on your own computer or phone. Fast, offline-capable.</p></div>
+      <div class="pf-arrow rv d2">→</div>
+      <div class="pf-step lock rv d2"><div class="n">Step 03 · The difference</div><h4>Nothing is uploaded</h4><p>There is no upload endpoint. Your file, your numbers, your data — they simply never leave.</p></div>
+    </div>
+    <div class="pf-badges rv d3">
+      <span><b>✓</b> No signup</span><span><b>✓</b> No uploads</span><span><b>✓</b> No tracking of your files</span><span><b>✓</b> Free forever</span>
+    </div>
+  </div>
+</section>
+
+<section class="guides" id="guides">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="rv">
+        <div class="kicker">Guides &amp; explainers</div>
+        <h2>Learn the numbers<br>behind the tools.</h2>
+        <p class="lede">Plain-English guides for sellers, freelancers and the curious — the math that usually hides behind a paywall.</p>
+      </div>
+    </div>
+    <div class="guide-grid">
+      <article class="guide rv"><div class="g-top g1">🧾</div><div class="g-body"><div class="g-cat">Tax · Guide</div><h4>VAT vs Sales Tax — what's the difference, and which one applies to you?</h4><p>Two taxes, two systems, one confused checkout. A clear breakdown for sellers selling across borders.</p><div class="read">Read the guide →</div></div></article>
+      <article class="guide rv d1"><div class="g-top g2">🛍️</div><div class="g-body"><div class="g-cat">Etsy · Pricing</div><h4>Etsy pricing guides — price your products so the fees don't eat your profit</h4><p>Fees, shipping and your own time, priced in properly. The guide Etsy sellers actually use.</p><div class="read">Read the guide →</div></div></article>
+      <article class="guide rv d2"><div class="g-top g3">📦</div><div class="g-body"><div class="g-cat">Selling · Costs</div><h4>Landed cost, explained — the true price of getting a product to your customer</h4><p>Product, freight, duties, fees. Add them up right and your margins stop surprising you.</p><div class="read">Read the guide →</div></div></article>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="rv">
+      <div class="kicker">About FreeToolLab</div>
+      <div class="big-quote">Powerful, practical tools should be <em>accessible to everyone — for free.</em></div>
+      <p>FreeToolLab started from a simple frustration: the useful tools were either paid, plastered with ads, or wanted your email before they'd do anything. So we built the lab we wanted to use — a shelf of sharp, honest utilities that open instantly and ask for nothing in return.</p>
+      <p>Every tool is free, with no signup and no uploads. If a tool can run in your browser, it does — because your data belongs on your device, not on someone else's server.</p>
+      <div class="values">
+        <div class="value"><b>🆓 Free, always</b><span>No trials, no paywalls, no “pro” tier holding the good stuff hostage.</span></div>
+        <div class="value"><b>🔒 Private by default</b><span>Your files never leave your browser. There is no upload endpoint.</span></div>
+        <div class="value"><b>⚡ Fast on purpose</b><span>Light pages, instant answers. A tool should be quicker than the question.</span></div>
+        <div class="value"><b>🧰 Built for real work</b><span>Tax, pricing, conversions, timing — tools for sellers, students and everyone in between.</span></div>
+      </div>
+    </div>
+    <div class="form-card rv d1">
+      <h3>Missing a tool? <span>Request it.</span></h3>
+      <p>Tell us the tool you wish existed — if enough people ask for it, it goes on the bench next. New tools ship regularly.</p>
+      <form id="reqForm">
+        <label for="fName">Your name</label>
+        <input id="fName" type="text" placeholder="Jane Smith" required>
+        <label for="fEmail">Email</label>
+        <input id="fEmail" type="email" placeholder="jane@example.com" required>
+        <label for="fMsg">Which tool do you need?</label>
+        <textarea id="fMsg" placeholder="e.g. A bulk image resizer that works offline…" required></textarea>
+        <button type="submit">Send request →</button>
+      </form>
+      <div class="form-ok" id="formOk">✓ Thanks — your request is noted. The lab is listening.</div>
+      <p class="form-note">No spam, ever. Your email is only used to reply to your request.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot">
+    <div>
+      <a class="logo" href="#"><span class="mark">◈</span> FreeToolLab<span class="mono" style="font-size:11px;color:#5B6B3A;font-weight:700">.com</span></a>
+      <p style="margin-top:12px">Convert, calculate, create. Smart utility tools for everything — free forever, no signup, nothing uploaded.</p>
+    </div>
+    <div class="foot-links">
+      <a href="#tools">Tools</a><a href="#privacy">Privacy</a><a href="#guides">Guides</a><a href="#about">Request a tool</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  /* ---- scroll progress + parallax (rAF, transform only) ---- */
+  var bar=document.getElementById('progress'), plx=document.getElementById('plxWord'), ticking=false;
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var p=max>0?h.scrollTop/max:0;
+    bar.style.transform='scaleX('+p+')';
+    if(plx){ plx.style.transform='translate(-50%,-50%) translateX('+((p-.5)*-120)+'px)'; }
+    ticking=false;
+  }
+  window.addEventListener('scroll',function(){ if(!ticking){ requestAnimationFrame(onScroll); ticking=true; } },{passive:true});
+  onScroll();
+
+  /* ---- scroll reveals: IO only ADDS .play to already-visible elements ---- */
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('play'); io.unobserve(e.target);} }); },{threshold:.12});
+  document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+
+  /* ---- count-up stats ---- */
+  var cio=new IntersectionObserver(function(es){ es.forEach(function(e){
+    if(!e.isIntersecting) return; cio.unobserve(e.target);
+    var el=e.target, end=parseFloat(el.getAttribute('data-count')), t0=null;
+    function step(ts){ if(!t0) t0=ts; var k=Math.min((ts-t0)/1100,1); el.textContent=Math.round(end*(1-Math.pow(1-k,3))); if(k<1) requestAnimationFrame(step); }
+    requestAnimationFrame(step);
+  }); },{threshold:.5});
+  document.querySelectorAll('[data-count]').forEach(function(el){ cio.observe(el); });
+
+  /* ---- hero live converter ---- */
+  var modes={
+    weight:{a:'Kilograms',b:'Pounds',unitA:'kg',unitB:'lb',rate:'1 kg = 2.20462 lb',f:function(v){return v*2.20462;},fmt:function(v){return v.toFixed(2)+' lb';}},
+    length:{a:'Metres',b:'Feet',unitA:'m',unitB:'ft',rate:'1 m = 3.28084 ft',f:function(v){return v*3.28084;},fmt:function(v){return v.toFixed(2)+' ft';}},
+    temp:{a:'Celsius',b:'Fahrenheit',unitA:'°C',unitB:'°F',rate:'°F = °C × 9/5 + 32',f:function(v){return v*9/5+32;},fmt:function(v){return v.toFixed(1)+' °F';}}
+  };
+  var mode='weight', flipped=false, inA=document.getElementById('inA');
+  function render(){
+    var m=modes[mode], v=parseFloat(inA.value);
+    var aLab=flipped?m.b:m.a, bLab=flipped?m.a:m.b;
+    document.getElementById('lblA').textContent=aLab;
+    document.getElementById('lblB').textContent=bLab;
+    if(isNaN(v)){ document.getElementById('outB').textContent='—'; document.getElementById('resText').innerHTML='Type a number to convert'; document.getElementById('resRate').textContent=m.rate; return; }
+    var out, label;
+    if(mode==='temp'){ out=flipped?(v-32)*5/9:v*9/5+32; }
+    else{ out=flipped?v/m.f(1):m.f(v); }
+    var uA=flipped?m.unitB:m.unitA, uB=flipped?m.unitA:m.unitB;
+    var disp=mode==='temp'?out.toFixed(1)+' '+uB:out.toFixed(2)+' '+uB;
+    document.getElementById('outB').textContent=disp;
+    document.getElementById('resText').innerHTML='<b>'+v+' '+uA+'</b> = '+disp;
+    document.getElementById('resRate').textContent=m.rate;
+    document.querySelector('.toolcard h3').textContent=m.a.split(' ')[0]+' Converter';
+  }
+  document.querySelectorAll('.tabs button').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      document.querySelectorAll('.tabs button').forEach(function(b){b.classList.remove('on');});
+      btn.classList.add('on'); mode=btn.getAttribute('data-mode'); flipped=false;
+      inA.value=mode==='weight'?'70':mode==='length'?'10':'25'; render();
+    });
+  });
+  document.getElementById('swapBtn').addEventListener('click',function(){ flipped=!flipped; render(); });
+  inA.addEventListener('input',render); render();
+
+  /* ---- tool search filter ---- */
+  var q=document.getElementById('toolSearch'), empty=document.getElementById('noResults');
+  function filter(){
+    var s=q.value.trim().toLowerCase(), any=false;
+    document.querySelectorAll('.tool').forEach(function(t){
+      var hit=!s||t.getAttribute('data-name').indexOf(s)>-1||t.textContent.toLowerCase().indexOf(s)>-1;
+      t.style.display=hit?'':'none'; if(hit) any=true;
+    });
+    document.querySelectorAll('.cat').forEach(function(c){
+      var vis=c.querySelectorAll('.tool:not([style*="none"])').length>0;
+      c.style.display=vis?'':'none';
+    });
+    empty.style.display=any?'none':'block';
+  }
+  q.addEventListener('input',filter);
+  document.getElementById('searchGo').addEventListener('click',filter);
+
+  /* ---- request form (front-end only) ---- */
+  document.getElementById('reqForm').addEventListener('submit',function(ev){
+    ev.preventDefault();
+    document.getElementById('formOk').style.display='block';
+    this.querySelector('button').textContent='Request sent ✓';
+  });
+})();
+</script>
+</body>
+</html>
