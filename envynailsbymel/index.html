@@ -7,7 +7,7 @@
 
 *{margin:0;padding:0;box-sizing:border-box}
 
-html{scroll-behavior:smooth}body{background:var(--bg);color:var(--ink);font-family:'Jost',system-ui,sans-serif;font-size:17px;line-height:1.65;overflow-x:hidden}
+html{scroll-behavior:auto}body{background:var(--bg);color:var(--ink);font-family:'Jost',system-ui,sans-serif;font-size:17px;line-height:1.65;overflow-x:hidden}
 ::selection{background:var(--gold);color:#fff}
 h1,h2,h3,.serif{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;line-height:1.04}
 em{font-style:italic;color:var(--gold)}
@@ -44,7 +44,7 @@ nav.links a:hover{color:var(--gold)}
 .spark{position:absolute;color:var(--gold);font-size:20px;animation:floaty 6s ease-in-out infinite}
 @keyframes archIn{from{transform:scale(.94) translateY(34px)}to{transform:scale(1) translateY(0)}}
 @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-@keyframes rise{from{transform:translateY(44px)}to{transform:translateY(0)}}
+@keyframes rise{from{opacity:0;transform:translateY(44px)}to{opacity:1;transform:translateY(0)}}
 .rise{animation:rise 1s cubic-bezier(.22,1,.36,1) both}.d1{animation-delay:.1s}.d2{animation-delay:.2s}.d3{animation-delay:.32s}
 .marquee{margin-top:84px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:20px 0;overflow:hidden;white-space:nowrap}
 .mq-track{display:inline-flex;gap:54px;padding-right:54px;animation:mq 30s linear infinite;font-family:'Cormorant Garamond',serif;font-size:24px}
@@ -109,6 +109,19 @@ section{padding:110px 0}
 .sticky-bar a{flex:1;text-align:center;text-decoration:none;font-weight:600;padding:16px 10px;border-radius:999px;font-size:15px;box-shadow:0 18px 36px -12px rgba(40,25,20,.5)}
 .sticky-bar .b1{background:var(--deep);color:#fdf6ec}.sticky-bar .b2{background:var(--gold);color:#fff}
 body{padding-bottom:84px}}
+
+/* motion-qa Dec26: lenis/reveal/squeeze fixes */
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+.about .arch{animation:none}
+.gal img{transition:filter .5s ease}.gal figure:hover img{filter:brightness(1.06)}
+@media(min-width:901px){.gal figure:nth-child(2){transform:none;margin-top:36px}}
+.svc{transition:transform .35s cubic-bezier(.22,1,.36,1),background .35s}
+.svc:hover{padding-left:6px;transform:translateX(12px)}
+.btn{transition:transform .18s cubic-bezier(.22,1,.36,1),background .3s}
+.btn:active,.btn:hover:active{transform:translateY(0) scale(.96)}
+.sticky-bar a{transition:transform .18s ease}.sticky-bar a:active{transform:scale(.96)}
+.price:active,.explore:active{opacity:.65}
+@media(min-width:901px) and (max-width:1180px){.badge{left:-18px}}
 </style></head><body><div class="progress"></div>
 <header><div class="wrap nav"><a class="logo" href="#">envynailsbymel ✦</a>
 <nav class="links"><a href="#services">Services</a><a href="#gallery">Gallery</a><a href="#about">About</a><a href="#visit">Visit</a></nav>
@@ -162,7 +175,7 @@ body{padding-bottom:84px}}
 (function(){
  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  var bar=document.querySelector('.progress');
- function prog(){var h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';}
+ function prog(){var h=document.documentElement;if(bar)bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';}
  addEventListener('scroll',prog,{passive:true});prog();
  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(!en.isIntersecting)return;io.unobserve(en.target);var el=en.target;
    var target=parseFloat(el.getAttribute('data-count')),t0=null;
@@ -175,12 +188,12 @@ body{padding-bottom:84px}}
   lenis.on('scroll',ScrollTrigger.update);
   gsap.ticker.add(function(t){lenis.raf(t*1000)});gsap.ticker.lagSmoothing(0);}
  document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){
-   var t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();
+   var h=a.getAttribute('href');e.preventDefault();if(h.length<2){if(lenis)lenis.scrollTo(0);else scrollTo({top:0,behavior:'smooth'});return;}var t=document.querySelector(h);if(!t)return;
    if(lenis)lenis.scrollTo(t,{offset:-20});else t.scrollIntoView({behavior:'smooth'});});});
  gsap.utils.toArray('[data-reveal]').forEach(function(el,i){
   gsap.fromTo(el,{y:52,opacity:0},{y:0,opacity:1,duration:1.05,ease:'power3.out',delay:(i%3)*0.09,
-   scrollTrigger:{trigger:el,start:'top 88%',once:true}});});
- gsap.to('.arch img',{yPercent:-8,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}});
+   scrollTrigger:{trigger:el,start:'top 88%',once:true},onComplete:function(){gsap.set(el,{clearProps:'transform,opacity'})}});});
+ gsap.to('.hero .arch img',{yPercent:-8,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}});
  gsap.utils.toArray('.gal img').forEach(function(img){
   gsap.fromTo(img,{y:-22},{y:22,ease:'none',scrollTrigger:{trigger:img,start:'top bottom',end:'bottom top',scrub:1}});});
  gsap.fromTo('.final h2',{y:56,scale:.97},{y:0,scale:1,duration:1.1,ease:'expo.out',
